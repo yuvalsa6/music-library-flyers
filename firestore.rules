@@ -15,15 +15,19 @@ service cloud.firestore {
       // Reading. Music pieces (audio) skip the block check, to save one read per piece;
       // a blocked device cannot read the song list, so it cannot find them.
       // A blocked device may read its own block record, to show "this device is blocked".
-      allow read: if signed() && (coll == 'audio' || (coll == 'blk' && doc == me()) || !blocked());
+      allow read: if signed() && coll != 'log' && (coll == 'audio' || (coll == 'blk' && doc == me()) || !blocked());
 
       // Writing: everything except the manager and block lists, for devices that are not blocked.
-      allow write: if signed() && coll != 'adm' && coll != 'blk' && !blocked();
+      allow write: if signed() && coll != 'adm' && coll != 'blk' && coll != 'log' && !blocked();
 
       // The manager: the first device to claim it creates adm/owner with itself;
       // after that only a manager can change the list.
       allow create: if signed() && coll == 'adm' && doc == 'owner' && request.resource.data.uids == [me()];
       allow update: if signed() && coll == 'adm' && doc == 'owner' && me() in resource.data.uids && !blocked();
+
+      // Change log (libs/<code>/log): every device that is not blocked adds entries; only managers read or remove them.
+      allow create: if signed() && coll == 'log' && !blocked() && request.resource.data.uid == me();
+      allow read, delete: if signed() && coll == 'log' && isManager();
 
       // Blocking and unblocking: managers only.
       allow write: if signed() && coll == 'blk' && isManager();
