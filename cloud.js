@@ -137,7 +137,7 @@
     w.id = 'lcx';
     w.innerHTML = '<div class="c"><h2>קוד ספרייה</h2><p>כדי לראות את השירים ולסנכרן בין מכשירים, הקלד את קוד הספרייה. מקבלים אותו ממי שמנהל את הספרייה.</p>' +
       '<input aria-label="קוד ספרייה" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"><div class="e"></div>' +
-      '<button class="ok">המשך</button>' + (canCancel ? '' : '<button class="rq">אין לי קוד: בקשת גישה מהמנהל</button>') + '<button class="no">' + (canCancel ? 'ביטול' : 'המשך בלי ענן (רק במכשיר הזה)') + '</button></div>';
+      '<button class="ok">המשך</button>' + (canCancel ? '' : '<button class="rq">אין לי קוד: שליחת בקשה למנהל</button>') + '<button class="no">' + (canCancel ? 'ביטול' : 'המשך בלי ענן (רק במכשיר הזה)') + '</button></div>';
     document.body.appendChild(css);
     document.body.appendChild(w);
     const inp = w.querySelector('input'), err = w.querySelector('.e'), ok = w.querySelector('.ok');
@@ -196,6 +196,8 @@
   }
   /* the requests live in a small public area named after the library's join name (no code needed to reach it) */
   const joinBase = (h) => 'libs/JOINREQ-' + h;
+  /* one shared place for requests: whoever opens the app without a code can ask, by name only */
+  const JOIN_ALL = 'PUBLIC'; window.JOIN_ALL = JOIN_ALL;
   window.joinBase = joinBase;
 
   /* ===== בקשת גישה בלי קוד: שולחים בקשה למנהל (לפי שם הספרייה שהוא שיתף), והקוד מגיע לבד כשהוא מאשר ===== */
@@ -209,23 +211,19 @@
   function joinDialog() {
     let H = ''; try { H = localStorage.getItem('joinH') || ''; } catch (e) {}
     let nm = ''; try { nm = localStorage.getItem('devname') || ''; if (/^מכשיר [a-z0-9]{3}$/.test(nm)) nm = ''; } catch (e) {}
-    const w = joinBox('<h2>בקשת גישה לספרייה</h2><p>המנהל יקבל את הבקשה ויאשר אותה. אחרי האישור הספרייה נפתחת כאן לבד.</p>' +
-      '<label>שם הספרייה (מקבלים מהמנהל)</label><input class="h" dir="ltr" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="למשל K7Q2PX">' +
+    const w = joinBox('<h2>בקשת גישה לספרייה</h2><p>כתוב את השם שלך ושלח. המנהל יקבל את הבקשה, ואחרי שהוא יאשר הספרייה תיפתח כאן לבד.</p>' +
       '<label>השם שלך</label><input class="n" autocomplete="name" placeholder="למשל: דנה, מאמנת נוער"><div class="e"></div>' +
       '<button class="ok">שליחת בקשה</button><button class="no">חזרה</button>');
-    const hi = w.querySelector('.h'), ni = w.querySelector('.n'), err = w.querySelector('.e'), ok = w.querySelector('.ok');
-    hi.value = H; ni.value = nm;
+    const ni = w.querySelector('.n'), err = w.querySelector('.e'), ok = w.querySelector('.ok');
+    ni.value = nm;
     w.querySelector('.no').onclick = () => { w.remove(); codeDialog(false); };
     ok.onclick = async () => {
-      const h = hi.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''), n = ni.value.trim().slice(0, 40);
-      if (h.length < 4) { err.textContent = 'חסר שם הספרייה'; return; }
+      const h = JOIN_ALL, n = ni.value.trim().slice(0, 40);
       if (!n) { err.textContent = 'כתוב את השם שלך, כדי שהמנהל ידע מי מבקש'; return; }
       ok.disabled = true; ok.textContent = 'שולח…';
       try {
         if (!(await ready())) throw new Error('אין חיבור לענן');
         const fs = firebase.firestore(), uid = firebase.auth().currentUser.uid;
-        const hd = await fs.doc(joinBase(h) + '/meta/info').get();
-        if (!hd.exists) { err.textContent = 'לא נמצאה ספרייה בשם הזה. בדוק עם המנהל'; ok.disabled = false; ok.textContent = 'שליחת בקשה'; return; }
         const kp = await crypto.subtle.generateKey(EC, true, ['deriveKey']);
         localStorage.setItem('joinKey', JSON.stringify(await crypto.subtle.exportKey('jwk', kp.privateKey)));
         await fs.doc(joinBase(h) + '/q/' + uid).set({ name: n, ua: uaShort(), t: Date.now(), pk: await crypto.subtle.exportKey('jwk', kp.publicKey) });
@@ -233,7 +231,7 @@
         joinWait();
       } catch (e) { err.textContent = 'השליחה נכשלה: ' + ((e && e.message) || e); ok.disabled = false; ok.textContent = 'שליחת בקשה'; }
     };
-    setTimeout(() => (H ? ni : hi).focus(), 60);
+    setTimeout(() => ni.focus(), 60);
   }
   function joinWait() {
     let h = ''; try { h = localStorage.getItem('joinPend') || ''; } catch (e) {}

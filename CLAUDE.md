@@ -28,8 +28,8 @@ instructions for GitHub/Firebase screens, and show previews before shipping visu
   device everything except `audio` reads (saves one read per piece) and its own `blk` doc.
   (v205) `log` = change log (who added/renamed/moved/deleted songs, folders, blocks); any non-blocked device creates
   entries with its own uid, only managers read them (settings). A blocked device
-  (v207) Join without the code: manager turns it on in settings → handle (6 chars) in `adm/owner.handle`; requests live in the
-  public pseudo-library `libs/JOINREQ-<handle>/q/<uid>` (works with the old rules too); the requester sends an ECDH public
+  (v208) Join without the code: anyone without a code sends a request with just a name to the shared pseudo-library
+  `libs/JOINREQ-PUBLIC/q/<uid>` (works with the old rules too; managers see it in settings); the requester sends an ECDH public
   key, the manager writes the code encrypted (`box`), only the requester decrypts. `perm/<uid> {cats}` = categories a
   device may see (client-side filter: items, tabs; managers set it, null/absent = whole library).
   (v201) only loses the cloud library: D=null, library songs removed from it, the app keeps working locally. The rules must be pasted
