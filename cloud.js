@@ -169,6 +169,9 @@
   }
   window.libCodeDialog = () => enabled && codeDialog(!!code);
 
+  /* start signing in right away, while the app is still opening, so the cloud is ready sooner */
+  if (enabled && valid(code)) { try { ready(); } catch (e) {} }
+
   window.claude = {
     async use(name) {
       if (!enabled) return null;
