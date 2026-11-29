@@ -54,7 +54,8 @@ instructions for GitHub/Firebase screens, and show previews before shipping visu
 - Workflow (owner's standing request, 2026-11-11): develop on the session branch, test (emulator/local), open a PR
   and merge it yourself right away, so the update reaches the app without the owner clicking anything.
   Only merge after the tests for the change passed; if something could not be tested or is risky/unclear, say so
-  and ask before merging. After merging, tell the owner the new version number (the app updates on next open).
+  and ask before merging. After merging, check that the "Deploy to GitHub Pages" run succeeded (it retries once by itself;
+  if it still fails with "No artifacts named github-pages", re-run it), then tell the owner the new version number.
 - PR link: no need to send links to merged PRs. Send one only if a PR is deliberately left open for the owner,
   as the LAST line, clearly labeled (e.g. `🔗 לאישור ב-GitHub: <url>`).
 
