@@ -32,6 +32,9 @@ instructions for GitHub/Firebase screens, and show previews before shipping visu
   `libs/JOINREQ-PUBLIC/q/<uid>` (works with the old rules too; managers see it in settings); the requester sends an ECDH public
   key, the manager writes the code encrypted (`box`), only the requester decrypts. `perm/<uid> {cats}` = categories a
   device may see (client-side filter: items, tabs; managers set it, null/absent = whole library).
+  (v212) Device names: `names/<FP>` {name, prev}. FP (device fingerprint) is NOT unique (same iPhone model = same FP), so a
+  name is never adopted silently: a new install gets it as a suggestion; a rename follows only to installs whose name was
+  `prev`. Manager list groups `seen` rows by fp + same name (app + browser on one phone); actions apply to all uids.
   (v201) only loses the cloud library: D=null, library songs removed from it, the app keeps working locally. The rules must be pasted
   into Firebase console → Firestore → Rules by the owner whenever this file changes.
 - `.github/workflows/pages.yml`: deploys to GitHub Pages on push to `main`.
