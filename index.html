@@ -1133,6 +1133,65 @@ body.ui4 #okbar{background:#17161B!important;color:#fff!important}
   body.ui4 #player.min .u4st{display:none!important}
   body.ui4 #player.min{padding:2px 10px!important}
 }
+
+/* ---- נגן פתוח במסך מלא (כמו באב-טיפוס) ---- */
+body.ui4 #player:not(.min){top:0!important;bottom:0!important;left:0!important;right:0!important;max-height:none!important;border:0!important;border-radius:0!important;background:var(--bg)!important;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))!important;box-shadow:none!important}
+body.ui4 #player:not(.min) .pin{max-width:560px}
+.u4src,.u4loc{display:none}
+body.ui4 #player:not(.min):not(.full) .phead{display:grid!important;grid-template-columns:68px minmax(0,1fr) 44px;grid-template-areas:"mn src cl" "img tw tw";align-items:center;gap:14px 14px;margin:0 0 12px!important}
+body.ui4 #player:not(.min):not(.full) #pmin{grid-area:mn;justify-self:start}
+body.ui4 #player:not(.min):not(.full) #pclose{grid-area:cl}
+body.ui4 #player:not(.min):not(.full) #pmin,body.ui4 #player:not(.min):not(.full) #pclose{width:44px!important;height:44px!important;min-width:0!important;padding:0!important;border-radius:14px!important;background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important;display:grid!important;place-items:center}
+body.ui4 #player:not(.min):not(.full) .u4src{display:block;grid-area:src;text-align:center;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.ui4 #player:not(.min):not(.full) #pimg{grid-area:img;width:68px!important;height:68px!important;border-radius:20px!important;margin:0!important}
+body.ui4 #player:not(.min):not(.full) .u4tw{grid-area:tw;min-width:0}
+body.ui4 #player:not(.min):not(.full) #ptitle{font-size:22px!important;font-weight:800!important;line-height:1.25;white-space:normal!important;text-align:start!important}
+body.ui4 #player:not(.min):not(.full) .u4loc{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.ui4 #player:not(.min) .u4st{display:none!important}
+/* שורת המכשיר */
+body.ui4 #player.min #devbar{display:none!important}
+body.ui4.idlebar #player{display:none!important}
+body.ui4.idlebar #app{bottom:calc(var(--navh) + env(safe-area-inset-bottom,0px))!important}
+body.ui4 #player:not(.min) #devbar:not([hidden]){display:flex!important;align-items:center;flex-wrap:wrap;gap:8px;max-width:560px;margin:0 0 4px;min-height:44px;padding:4px 6px 4px 12px;padding-inline-start:12px;border-radius:12px;background:var(--surface)!important;border:1px solid var(--line);color:var(--muted);font-size:13px}
+body.ui4 #player:not(.min) #devtxt{flex:1;min-width:0;color:var(--muted)!important;font-weight:600}
+body.ui4 #player:not(.min) #devhere{background:transparent!important;color:var(--accent)!important;font-weight:700!important;box-shadow:none!important;min-height:40px}
+/* פס הקול המפורט */
+.u4wave{display:none}
+body.ui4 #player:not(.min) .u4wave{display:flex;position:absolute;left:14px;right:14px;top:8px;height:48px;align-items:center;gap:2px;direction:ltr;pointer-events:none;z-index:0}
+.u4wave i{flex:1;min-width:1px;border-radius:2px;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:background .15s}
+.u4wave i.p{background:var(--fill)}
+.u4wave.fake i{opacity:.55}
+body.ui4 #player:not(.min) #range{opacity:0}
+body.ui4 #player:not(.min) #ov2>div:nth-child(-n+2){display:none}
+body.ui4 #player:not(.min) #ov2>div[style*="opacity: 0.65"]{opacity:.28!important}
+body.ui4 #player:not(.min):not(.full) .seek{flex-wrap:wrap;justify-content:space-between;row-gap:0;margin-top:6px}
+body.ui4 #player:not(.min):not(.full) #sk{order:-1;flex:1 1 100%}
+body.ui4 #player:not(.min):not(.full) .seek>span{font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+/* כפתורי הנגינה */
+body.ui4 #player:not(.min):not(.full) #trans{display:flex!important;justify-content:space-between;align-items:center;direction:ltr;margin:14px 0 20px!important;padding:0 4px}
+body.ui4 #player:not(.min):not(.full) #trans .sm{width:52px!important;height:52px!important;min-width:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:var(--ink)!important;box-shadow:none!important;font-size:17px;font-weight:700}
+body.ui4 #player:not(.min):not(.full) #trans .sm svg{width:28px;height:28px}
+body.ui4 #player:not(.min):not(.full) #pp{width:78px!important;height:78px!important;min-width:0!important;border:0!important;border-radius:50%!important;background:var(--fill)!important;color:#fff!important;box-shadow:0 10px 24px color-mix(in srgb,var(--fill) 40%,transparent)!important;display:grid!important;place-items:center}
+body.ui4 #player:not(.min):not(.full) #pp svg{width:34px;height:34px}
+/* ---- מסך שליטה מרחוק ---- */
+#vremote{display:none}
+body.ui4.u4rem #vremote{display:block;padding:4px 0 20px}
+body.ui4.u4rem #vmusic,body.ui4.u4rem #vtrack{display:none!important}
+.u4rh{margin:4px 2px 14px}.u4rh h2{margin:0;font-size:28px;font-weight:800}.u4rh small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.u4dev{display:flex;align-items:center;gap:12px;min-height:72px;padding:0 14px;margin-bottom:8px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.u4dev.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.u4di{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
+.u4di svg{width:22px;height:22px}
+.u4dm{flex:1;min-width:0}.u4dm b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.u4dm small{font-size:13px;color:var(--muted)}
+.u4dev button{flex:none;min-height:42px;padding:0 16px;border:0;border-radius:12px;background:var(--fill);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.u4dev.on button,.u4dev.me button{background:var(--soft);color:var(--ink)}
+.u4dev.me{margin-top:14px}
+.u4here{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:0 14px;margin-bottom:12px;border:0;border-radius:16px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);font:inherit;text-align:start;cursor:pointer}
+.u4here svg{width:24px;height:24px;flex:none}.u4here b{display:block;font-size:16px}.u4here small{display:block;font-size:13px;color:var(--muted)}
+.u4rempty{display:flex;flex-direction:column;gap:4px;text-align:center;padding:28px 16px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+.u4rempty b{color:var(--ink);font-size:16px}
+.u4rnote{font-size:14px;line-height:1.6;color:var(--muted);margin:14px 2px}
+body.ui4.u4rem #bnav [data-v="remote"]{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -3487,9 +3546,9 @@ if(MS){const H=(a,f)=>{try{MS.setActionHandler(a,f)}catch(e){}};
   ['play','pause','stop','seekto','seekbackward','seekforward'].forEach(a=>H(a,null));
   H('nexttrack',()=>$('next').click());H('previoustrack',()=>$('prev').click());
   ['play','loadedmetadata','durationchange'].forEach(ev=>au.addEventListener(ev,()=>msMeta()))}
-const APP_VER=222;
+const APP_VER=223;
 /* מה חדש בכל גרסה (מוצג פעם אחת אחרי עדכון) */
-const CHANGES={222:['תפריטים וחלונות בעיצוב החדש: גיליון אחד שעולה מלמטה (תפריט שיר, תיקייה, הוספת מוזיקות, תור, מכשירים, אישור מחיקה), עם "ביטול" בתוכו','חלון ההקלדה (שינוי שם וכו׳) באותו עיצוב כמו "תיקייה חדשה"','הודעות קופצות כהות גם במצב כהה'],221:['עיצוב חדש: ספרייה, תור ושליטה מרחוק בסרגל למטה, וחיפוש בראש הספרייה','נגן ממוזער ברור יותר: מצב (מתנגן, בהשהיה, רווח), והחלקה למעלה פותחת את הנגן','בנגן: כפתורים מהירים (מהירות, ספירה, לופ, סימנייה, עוצמה, מצב גדול) ולשוניות: קטעים, סימניות, ריצה והערות. את A ו-B של קטע אפשר לגרור על הפס','בתור: כרטיס עם התרגיל הנוכחי והבא, רווח שסופר לאחור בין התרגילים, ו"הוספת תרגילים" חדשה ופשוטה','אפשר לחזור לעיצוב הקודם בהגדרות ← "העיצוב החדש"'],220:['יבוא מוואטסאפ: המיון לתיקיות כבר לא קורה לבד. בוחרים "מיון עכשיו" או "מיון אוטומטי" בראש היבוא','אחרי מיון מופיע פירוט של מה הלך לאיזו תיקייה'],219:['הדבקת הודעה קולית: המקלדת נפתחת, ואפשר להדביק גם מההצעה שמעל המקלדת'],218:['הדבקת הודעה קולית: ניסיון נוסף לקרוא את הקובץ, והודעה שמראה מה הגיע אם זה לא עבד'],217:['הוספת מוזיקות ← "הדבקה": מעתיקים הודעה קולית בוואטסאפ ומדביקים, והיא נכנסת כמוזיקה'],216:['אייפון: אחרי שינוי עוצמה מרחוק, עצירה והפעלה ממשיכות מהנקודה האחרונה ששמעת (בלי לחזור אחורה)'],215:['אייפון: אחרי שינוי עוצמה מרחוק, עצירה והפעלה ממשיכות בדיוק מהנקודה ששמעת (בלי קפיצה קדימה)'],214:['שליטה מרחוק: אם הצליל במכשיר המנגן נעלם אחרי שינוי עוצמה, מופיעה בו הודעה "אין צליל? לחץ כאן", ולחיצה אחת מחזירה את הצליל (בלי לפתוח מחדש)'],213:['כמה מכשירים יכולים לשלוט באותו מכשיר: כשאחד מפסיק לשלוט, השליטה של האחרים ממשיכה כרגיל'],212:['שם מכשיר: שינוי שם מתעדכן מיד גם ברשימת המכשירים של המנהל','אותו טלפון באפליקציה ובדפדפן: השם מוצע אוטומטית, ושני החיבורים מופיעים כמכשיר אחד עם שם אחד'],211:['שיר חדש מקבל את האורך שלו מיד כשמוסיפים אותו'],210:['תור התרגילים שייך לכל מכשיר בנפרד','בשליטה מרחוק רואים ועורכים את התור של המכשיר שנשלט'],209:['שיר מהספרייה או מתיקייה נעצר כשהוא נגמר. מעבר אוטומטי לבא קורה רק בתור התרגילים'],208:['בקשת גישה בלי קוד: מספיק לכתוב שם, בלי שם ספרייה','הגנה מלחיצה שנופלת על "עצירה" או "סגירה" בזמן שהנגן נפתח או מתכווץ'],207:['למנהל: אישור מכשירים בלי קוד (המכשיר שולח בקשה, והמנהל מאשר בהגדרות)','למנהל: הרשאות לפי קבוצה, למשל מכשיר שרואה רק את 11-16'],206:['שינוי עוצמה מרחוק (באייפון, ובאנדרואיד מעל 100%) בלי עצירה רגעית במוזיקה'],205:['למנהל: יומן שינויים בהגדרות, מה השתנה בספרייה ועל ידי איזה מכשיר','שליטה מרחוק: אין יותר עצירה רגעית במוזיקה כשמתחילים לשלוט באייפון שמנגן'],204:['בפתיחה: הספרייה ומצב הסנכרון מופיעים מיד, בלי "מתחבר…". החיבור לענן ממשיך ברקע'],203:['פתיחה מהירה: רשימת השירים מופיעה מיד כשהאפליקציה נפתחת, והחיבור לענן מהיר יותר'],202:['תיקון: לחיצה שנקלטה מתחת למקום שנגעת (באייפון, אחרי מקלדת, בחירת קבצים או חזרה לאפליקציה)'],201:['חסימת מכשיר חוסמת רק את הגישה לספרייה בענן: שירי הספרייה יורדים ממנו, אבל אפשר להמשיך להשתמש באפליקציה עם שירים מהמכשיר'],200:['בהגדרות: מנהל הספרייה רואה את המכשירים שמחוברים לספרייה ויכול לחסום מכשיר'],199:['בתור: מתג "הפעלה אוטומטית". כבוי: אחרי כל תרגיל הנגן עוצר, והתרגיל הבא מחכה ללחיצה'],198:['בתוך תיקייה: "הוספת מוזיקות" ← "משיכה מהיבוא". המוזיקות מהיבוא ששמן מתאים לתיקייה מופיעות למעלה ומסומנות, ובוחרים מה למשוך'],197:['מכשיר שנשלט ממכשיר אחר: המסך שלו נשאר דלוק כל זמן השליטה, גם כשהמוזיקה עצורה'],196:['שיר שעוד לא ירד למכשיר מתחיל לנגן כמעט מיד, תוך כדי הורדה מהענן (mp3, wav, ogg)'],195:['שיר שעדיין לא ירד למכשיר מתנגן ישר מהענן: הוא יורד מיד, וכפתור ההפעלה פועם עד שהוא מתחיל (במקום שקט)'],194:['אחרי כמה שניות של עצירה כשהטלפון נעול, הנגן יורד מהמסך הנעול (באייפון הוא כבר לא עובד אחרי עצירה ארוכה). השיר מחכה באפליקציה באותה נקודה'],193:['אייפון: האפליקציה מסמנת את עצמה כנגן מוזיקה, כדי שהמסך הנעול יישאר שלה גם אחרי עצירה'],192:['אייפון: הפעלה מהמסך הנעול אחרי עצירה מחזירה גם את הצליל (אחרי שינוי עוצמה מהאפליקציה)'],191:['הפעלה ועצירה במסך הנעול מטופלות ע"י הטלפון עצמו, כמו בכל נגן: גם אחרי עצירה ארוכה','פס ההתקדמות מראה את הנקודה שבה עצרת'],190:['הנגן במסך הנעול עובד כמו נגן רגיל: הפעלה ועצירה משפיעות ישירות על השיר באפליקציה, בלי טריקים'],189:['הנגן במסך הנעול: הכפתורים מראים נכון אם השיר מתנגן או עצור, והנגן לא נעלם כשפותחים את הטלפון','בזמן עצירה במסך הנעול רואים ⏸ ליד שם השיר'],188:['הנגן במסך הנעול נשמר זמן ארוך יותר בזמן עצירה','בהגדרות, למטה: יומן קצר של מה שקרה לנגן במסך הנעול'],187:['הפעלה מהמסך הנעול אחרי עצירה ממשיכה את השיר (ולא עוברת לאפל מיוזיק)'],186:['באייפון: הנגן נשאר במסך הנעול גם כשהמוזיקה עצורה (עד חצי שעה)'],185:['הנגן לא נסגר יותר כשיוצאים מהאפליקציה: חוזרים לאותו שיר ולאותה נקודה','עדכון גרסה לא קורה יותר באמצע, כשהאפליקציה ברקע'],184:['הפעלה מהמסך הנעול מחזירה את המוזיקה לנגן מיד (בלי ספירה לאחור)'],183:['המוזיקה ממשיכה גם כשיוצאים מהאפליקציה או נועלים את הטלפון','במסך הנעול רואים את שם המוזיקה, ואפשר לעצור, להפעיל, לעבור לבא ולקפוץ בשיר','הפסקה בין שירים בתור נמשכת בזמן גם כשהטלפון נעול'],182:['בהוספת מוזיקה חדשה נפתח חלון לשינוי השם','אם השם מתאים לתיקייה קיימת (למשל של צוות), מוצע לצרף אליה'],181:['בזמן העלאה או הורדה של מוזיקות המסך נשאר דלוק, ולמעלה מופיע כמה נשאר','אם האפליקציה נסגרה באמצע העלאה, היא ממשיכה לבד בפתיחה הבאה'],180:['הבר בנגן זז חלק, בלי קפיצות בין שניות','בזמן גרירת הבר יש שקט, והשיר ממשיך מהנקודה שעזבת'],179:['עוצמה מ-10% עד 130%: מעל 100% זו הגברה, עם מגביל שמונע צליל שבור','באנדרואיד מערכת השמע (האיטית יותר) נכנסת לפעולה רק מעל 100%'],178:['כשחוזרים לשלוט במכשיר, העוצמה חוזרת לבד לעוצמה האחרונה שהגדרת לו מרחוק'],177:['העוצמה שהגדרת מרחוק באייפון נשארת גם כשהטלפון ששולט נעול או מנותק'],176:['אייפון: מצב איטי רק בזמן שליטה מרחוק. העוצמה שהגדרת מרחוק נשארת עד שמפסיקים את השליטה, ואז חוזרת לכפתורי הצד','הוסר הכפתור "תגובה מיידית"'],175:['בנגן: פס עוצמה למכשיר עצמו (גם אחרי שינוי מרחוק)','הבר לא קופץ בזמן קפיצה בשיר באייפון'],174:['קפיצה בשיר באייפון אחרי שינוי עוצמה: לא שומעים יותר כמה שניות מהנקודה הקודמת'],173:['בהגדרות: "השאר את המסך דלוק" ו"בדיקת עדכון"'],172:['קפיצה בשיר אחרי שינוי עוצמה מרחוק: הבר לא קופץ אחורה, ולא שומעים את הנקודה הישנה','הודעה כזו אחרי כל עדכון'],
+const CHANGES={223:['הנגן נפתח במסך מלא, כמו באב-טיפוס: שם השיר והמיקום למעלה, ומתחתם המכשיר שמנגן','פס הקול המפורט: צורת הגל של השיר עצמו (נגמרת לחשב בפעם הראשונה שפותחים שיר). נוגעים או גוררים עליה כדי לקפוץ','שליטה מרחוק היא מסך נפרד (בסרגל למטה): רשימת המכשירים, "שליטה" או "ניתוק", "לנגן כאן" ושינוי שם המכשיר'],222:['תפריטים וחלונות בעיצוב החדש: גיליון אחד שעולה מלמטה (תפריט שיר, תיקייה, הוספת מוזיקות, תור, מכשירים, אישור מחיקה), עם "ביטול" בתוכו','חלון ההקלדה (שינוי שם וכו׳) באותו עיצוב כמו "תיקייה חדשה"','הודעות קופצות כהות גם במצב כהה'],221:['עיצוב חדש: ספרייה, תור ושליטה מרחוק בסרגל למטה, וחיפוש בראש הספרייה','נגן ממוזער ברור יותר: מצב (מתנגן, בהשהיה, רווח), והחלקה למעלה פותחת את הנגן','בנגן: כפתורים מהירים (מהירות, ספירה, לופ, סימנייה, עוצמה, מצב גדול) ולשוניות: קטעים, סימניות, ריצה והערות. את A ו-B של קטע אפשר לגרור על הפס','בתור: כרטיס עם התרגיל הנוכחי והבא, רווח שסופר לאחור בין התרגילים, ו"הוספת תרגילים" חדשה ופשוטה','אפשר לחזור לעיצוב הקודם בהגדרות ← "העיצוב החדש"'],220:['יבוא מוואטסאפ: המיון לתיקיות כבר לא קורה לבד. בוחרים "מיון עכשיו" או "מיון אוטומטי" בראש היבוא','אחרי מיון מופיע פירוט של מה הלך לאיזו תיקייה'],219:['הדבקת הודעה קולית: המקלדת נפתחת, ואפשר להדביק גם מההצעה שמעל המקלדת'],218:['הדבקת הודעה קולית: ניסיון נוסף לקרוא את הקובץ, והודעה שמראה מה הגיע אם זה לא עבד'],217:['הוספת מוזיקות ← "הדבקה": מעתיקים הודעה קולית בוואטסאפ ומדביקים, והיא נכנסת כמוזיקה'],216:['אייפון: אחרי שינוי עוצמה מרחוק, עצירה והפעלה ממשיכות מהנקודה האחרונה ששמעת (בלי לחזור אחורה)'],215:['אייפון: אחרי שינוי עוצמה מרחוק, עצירה והפעלה ממשיכות בדיוק מהנקודה ששמעת (בלי קפיצה קדימה)'],214:['שליטה מרחוק: אם הצליל במכשיר המנגן נעלם אחרי שינוי עוצמה, מופיעה בו הודעה "אין צליל? לחץ כאן", ולחיצה אחת מחזירה את הצליל (בלי לפתוח מחדש)'],213:['כמה מכשירים יכולים לשלוט באותו מכשיר: כשאחד מפסיק לשלוט, השליטה של האחרים ממשיכה כרגיל'],212:['שם מכשיר: שינוי שם מתעדכן מיד גם ברשימת המכשירים של המנהל','אותו טלפון באפליקציה ובדפדפן: השם מוצע אוטומטית, ושני החיבורים מופיעים כמכשיר אחד עם שם אחד'],211:['שיר חדש מקבל את האורך שלו מיד כשמוסיפים אותו'],210:['תור התרגילים שייך לכל מכשיר בנפרד','בשליטה מרחוק רואים ועורכים את התור של המכשיר שנשלט'],209:['שיר מהספרייה או מתיקייה נעצר כשהוא נגמר. מעבר אוטומטי לבא קורה רק בתור התרגילים'],208:['בקשת גישה בלי קוד: מספיק לכתוב שם, בלי שם ספרייה','הגנה מלחיצה שנופלת על "עצירה" או "סגירה" בזמן שהנגן נפתח או מתכווץ'],207:['למנהל: אישור מכשירים בלי קוד (המכשיר שולח בקשה, והמנהל מאשר בהגדרות)','למנהל: הרשאות לפי קבוצה, למשל מכשיר שרואה רק את 11-16'],206:['שינוי עוצמה מרחוק (באייפון, ובאנדרואיד מעל 100%) בלי עצירה רגעית במוזיקה'],205:['למנהל: יומן שינויים בהגדרות, מה השתנה בספרייה ועל ידי איזה מכשיר','שליטה מרחוק: אין יותר עצירה רגעית במוזיקה כשמתחילים לשלוט באייפון שמנגן'],204:['בפתיחה: הספרייה ומצב הסנכרון מופיעים מיד, בלי "מתחבר…". החיבור לענן ממשיך ברקע'],203:['פתיחה מהירה: רשימת השירים מופיעה מיד כשהאפליקציה נפתחת, והחיבור לענן מהיר יותר'],202:['תיקון: לחיצה שנקלטה מתחת למקום שנגעת (באייפון, אחרי מקלדת, בחירת קבצים או חזרה לאפליקציה)'],201:['חסימת מכשיר חוסמת רק את הגישה לספרייה בענן: שירי הספרייה יורדים ממנו, אבל אפשר להמשיך להשתמש באפליקציה עם שירים מהמכשיר'],200:['בהגדרות: מנהל הספרייה רואה את המכשירים שמחוברים לספרייה ויכול לחסום מכשיר'],199:['בתור: מתג "הפעלה אוטומטית". כבוי: אחרי כל תרגיל הנגן עוצר, והתרגיל הבא מחכה ללחיצה'],198:['בתוך תיקייה: "הוספת מוזיקות" ← "משיכה מהיבוא". המוזיקות מהיבוא ששמן מתאים לתיקייה מופיעות למעלה ומסומנות, ובוחרים מה למשוך'],197:['מכשיר שנשלט ממכשיר אחר: המסך שלו נשאר דלוק כל זמן השליטה, גם כשהמוזיקה עצורה'],196:['שיר שעוד לא ירד למכשיר מתחיל לנגן כמעט מיד, תוך כדי הורדה מהענן (mp3, wav, ogg)'],195:['שיר שעדיין לא ירד למכשיר מתנגן ישר מהענן: הוא יורד מיד, וכפתור ההפעלה פועם עד שהוא מתחיל (במקום שקט)'],194:['אחרי כמה שניות של עצירה כשהטלפון נעול, הנגן יורד מהמסך הנעול (באייפון הוא כבר לא עובד אחרי עצירה ארוכה). השיר מחכה באפליקציה באותה נקודה'],193:['אייפון: האפליקציה מסמנת את עצמה כנגן מוזיקה, כדי שהמסך הנעול יישאר שלה גם אחרי עצירה'],192:['אייפון: הפעלה מהמסך הנעול אחרי עצירה מחזירה גם את הצליל (אחרי שינוי עוצמה מהאפליקציה)'],191:['הפעלה ועצירה במסך הנעול מטופלות ע"י הטלפון עצמו, כמו בכל נגן: גם אחרי עצירה ארוכה','פס ההתקדמות מראה את הנקודה שבה עצרת'],190:['הנגן במסך הנעול עובד כמו נגן רגיל: הפעלה ועצירה משפיעות ישירות על השיר באפליקציה, בלי טריקים'],189:['הנגן במסך הנעול: הכפתורים מראים נכון אם השיר מתנגן או עצור, והנגן לא נעלם כשפותחים את הטלפון','בזמן עצירה במסך הנעול רואים ⏸ ליד שם השיר'],188:['הנגן במסך הנעול נשמר זמן ארוך יותר בזמן עצירה','בהגדרות, למטה: יומן קצר של מה שקרה לנגן במסך הנעול'],187:['הפעלה מהמסך הנעול אחרי עצירה ממשיכה את השיר (ולא עוברת לאפל מיוזיק)'],186:['באייפון: הנגן נשאר במסך הנעול גם כשהמוזיקה עצורה (עד חצי שעה)'],185:['הנגן לא נסגר יותר כשיוצאים מהאפליקציה: חוזרים לאותו שיר ולאותה נקודה','עדכון גרסה לא קורה יותר באמצע, כשהאפליקציה ברקע'],184:['הפעלה מהמסך הנעול מחזירה את המוזיקה לנגן מיד (בלי ספירה לאחור)'],183:['המוזיקה ממשיכה גם כשיוצאים מהאפליקציה או נועלים את הטלפון','במסך הנעול רואים את שם המוזיקה, ואפשר לעצור, להפעיל, לעבור לבא ולקפוץ בשיר','הפסקה בין שירים בתור נמשכת בזמן גם כשהטלפון נעול'],182:['בהוספת מוזיקה חדשה נפתח חלון לשינוי השם','אם השם מתאים לתיקייה קיימת (למשל של צוות), מוצע לצרף אליה'],181:['בזמן העלאה או הורדה של מוזיקות המסך נשאר דלוק, ולמעלה מופיע כמה נשאר','אם האפליקציה נסגרה באמצע העלאה, היא ממשיכה לבד בפתיחה הבאה'],180:['הבר בנגן זז חלק, בלי קפיצות בין שניות','בזמן גרירת הבר יש שקט, והשיר ממשיך מהנקודה שעזבת'],179:['עוצמה מ-10% עד 130%: מעל 100% זו הגברה, עם מגביל שמונע צליל שבור','באנדרואיד מערכת השמע (האיטית יותר) נכנסת לפעולה רק מעל 100%'],178:['כשחוזרים לשלוט במכשיר, העוצמה חוזרת לבד לעוצמה האחרונה שהגדרת לו מרחוק'],177:['העוצמה שהגדרת מרחוק באייפון נשארת גם כשהטלפון ששולט נעול או מנותק'],176:['אייפון: מצב איטי רק בזמן שליטה מרחוק. העוצמה שהגדרת מרחוק נשארת עד שמפסיקים את השליטה, ואז חוזרת לכפתורי הצד','הוסר הכפתור "תגובה מיידית"'],175:['בנגן: פס עוצמה למכשיר עצמו (גם אחרי שינוי מרחוק)','הבר לא קופץ בזמן קפיצה בשיר באייפון'],174:['קפיצה בשיר באייפון אחרי שינוי עוצמה: לא שומעים יותר כמה שניות מהנקודה הקודמת'],173:['בהגדרות: "השאר את המסך דלוק" ו"בדיקת עדכון"'],172:['קפיצה בשיר אחרי שינוי עוצמה מרחוק: הבר לא קופץ אחורה, ולא שומעים את הנקודה הישנה','הודעה כזו אחרי כל עדכון'],
   171:['הבר האדום זז מיד עם האצבע, והקפיצה בשיר מהירה יותר'],
   170:['שינוי עוצמה מרחוק עובד באייפון'],
   169:['שורת אבחון לעוצמה בשליטה מרחוק'],
@@ -3791,6 +3850,74 @@ setInterval(()=>{if(!on)return;try{
   if(!$('player').classList.contains('min'))markAddTxt();
   navUpd()}catch(e){}},250);
 $('range')&&$('range').addEventListener('input',()=>{const r=$('range');r.style.setProperty('--rp',(r.value/r.max*100)+'%')});
+
+
+/* ---------- נגן פתוח במסך מלא, כמו באב-טיפוס ---------- */
+const pimg=$('pimg'),src=el('div','u4src');src.id='u4src';ph.appendChild(src);
+const loc=el('span','u4loc');loc.id='u4loc';tw.appendChild(loc);
+function srcUpd(){const it=cur();if(!it){src.textContent='';loc.textContent='';return}
+  let s;if(remote)s='שליטה מרחוק';else if(curQ&&plist.includes(curQ)){const l=qList(),k=l.findIndex(x=>x.e===curQ);s='תור התרגילים · '+(k+1)+' מתוך '+l.length}else s=it.cat===INBOX?'מהיבוא':'מתיקייה: '+(it.sub?it.sub.split(' / ').pop():it.cat);
+  if(src.textContent!==s)src.textContent=s;const lc=[it.cat===INBOX?'יבוא':it.cat,...(it.sub?it.sub.split(' / '):[])].join(' › ');if(loc.textContent!==lc)loc.textContent=lc}
+/* שורת המכשיר מתחת לשם השיר, כמו באב-טיפוס */
+ph.after($('devbar'));
+/* "שלוט במכשיר אחר" בנגן פותח את מסך השליטה מרחוק */
+$('devhere').onclick=()=>{setMin(true);openRemote()};
+
+/* ---------- פס קול מפורט: צורת הגל האמיתית של השיר (מחושבת פעם אחת לכל שיר ונשמרת) ---------- */
+const WF={},WN=96;let wfBusy='';
+const wave=el('div','u4wave');wave.id='u4wave';wave.setAttribute('aria-hidden','true');sk.insertBefore(wave,sk.firstChild);
+function wfGet(it){if(!it)return null;if(WF[it.id])return WF[it.id];try{const s=localStorage.getItem('wf:'+it.id);if(s){WF[it.id]=s.split(',').map(x=>+x/99);return WF[it.id]}}catch(e){}return null}
+function wfFake(id){let s=7;for(const c of String(id))s=(s*31+c.charCodeAt(0))%233280;const r=()=>{s=(s*9301+49297)%233280;return s/233280};return Array.from({length:WN},(_,k)=>.18+.12*r())}
+async function wfMake(it){if(!it||!it.blob||wfBusy||WF[it.id])return;wfBusy=it.id;try{
+    const buf=await it.blob.arrayBuffer();const C=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!C)throw 0;
+    const rate=22050,ctx=new C(1,Math.max(rate,Math.ceil((it.dur||aD()||60)*rate)),rate);
+    const ab=await new Promise((ok,no)=>{try{const p=ctx.decodeAudioData(buf,ok,no);if(p&&p.then)p.then(ok,no)}catch(e){no(e)}});
+    const d=ab.getChannelData(0),step=Math.max(1,Math.floor(d.length/WN)),out=[];
+    for(let i=0;i<WN;i++){let s=0,m=0;const e=Math.min(d.length,(i+1)*step);for(let j=i*step;j<e;j+=8){const v=d[j];s+=v*v;m++}out.push(Math.sqrt(s/Math.max(1,m)))}
+    const mx=Math.max(...out,1e-6),n=out.map(v=>Math.round(Math.pow(Math.min(1,v/mx),.8)*99));
+    WF[it.id]=n.map(x=>x/99);try{localStorage.setItem('wf:'+it.id,n.join(','))}catch(e){}
+  }catch(e){}finally{wfBusy=''}wfSig='';wfDraw()}
+let wfSig='',wfN=-1;
+function wfDraw(){const it=cur();if(!it){wave.innerHTML='';wfSig='';return}const w=wfGet(it),sig=it.id+(w?':r':':f');
+  if(sig!==wfSig){wfSig=sig;wfN=-1;const a=w||wfFake(it.id);wave.classList.toggle('fake',!w);wave.innerHTML=a.map(v=>'<i style="height:'+Math.max(6,Math.round(v*100))+'%"></i>').join('');if(!w)wfMake(it)}
+  const d=aD(),p=d>0?Math.min(1,aT()/d):0,n=Math.round(p*WN);if(n!==wfN){wfN=n;const B=wave.children;for(let k=0;k<B.length;k++)B[k].classList.toggle('p',k<n)}}
+(function loop(){try{if(on&&!$('player').classList.contains('min')&&!$('player').hidden){wfDraw();srcUpd()}}catch(e){}requestAnimationFrame(loop)})();
+
+/* ---------- מסך שליטה מרחוק (כמו באב-טיפוס: מסך נפרד עם רשימת המכשירים) ---------- */
+const vr=el('div');vr.id='vremote';$('vtrack').after(vr);
+function remOn(){return document.body.classList.contains('u4rem')}
+function openRemote(){if(selMode)selEnd();document.body.classList.add('u4rem');try{devBeat()}catch(e){}remDraw();$('app').scrollTop=0;navUpd()}
+function closeRemote(){document.body.classList.remove('u4rem')}
+function remDraw(){if(!remOn())return;const now=Date.now();const byName=new Map();
+  try{[...devs.entries()].filter(([id,d])=>id!==ME&&now-(d.t||0)<50000).forEach(([id,d])=>{const n=d.name||'מכשיר',o=byName.get(n);if(!o||id===target||(o.id!==target&&(d.t||0)>o.t))byName.set(n,{id,name:n,pl:!!d.p,t:d.t||0})})}catch(e){}
+  const list=[...byName.values()];
+  const tn=remote&&list.find(x=>x.id===target);
+  let h='<div class="u4rh"><h2>שליטה מרחוק</h2><small></small></div>';
+  if(remote)h+='<button class="u4here" data-r="here">'+I.play+'<span><b>לנגן כאן, במכשיר הזה</b><small>השיר ימשיך מאותה נקודה</small></span></button>';
+  if(!list.length)h+='<div class="u4rempty"><b>אין מכשיר אחר פתוח</b><span>פותחים את האפליקציה במכשיר שמחובר לרמקול, עם אותו קוד ספרייה, והוא יופיע כאן.</span></div>';
+  list.forEach(x=>{const onx=remote&&x.id===target,dir=onx&&RM&&RM.isOpen&&RM.isOpen(x.id);
+    h+='<div class="u4dev'+(onx?' on':'')+'"><span class="u4di">'+I.remote+'</span><span class="u4dm"><b></b><small>'+(onx?'שולט עכשיו'+(dir?' · ⚡ חיבור ישיר':''):(x.pl?'מנגן עכשיו':'פתוח, לא מנגן'))+'</small></span><button data-r="'+esc(x.id)+'">'+(onx?'ניתוק':'שליטה')+'</button></div>'});
+  h+='<p class="u4rnote">בוחרים מכשיר, והנגן והתור בטלפון הזה שולטים בו: הפעלה, עצירה, עוצמה, מעבר בין תרגילים והתור שלו. כמה מכשירים יכולים לשלוט יחד.</p>';
+  h+='<div class="u4dev me"><span class="u4dm"><b>שם המכשיר הזה</b><small></small></span><button data-r="name">שינוי שם</button></div>';
+  if(remote)h+='<small class="rcdiag" id="u4diag"></small>';
+  vr.innerHTML=h;vr.querySelectorAll('button').forEach(b=>b.dataset.ic='1');
+  vr.querySelector('.u4rh small').textContent=remote?'שולט ב'+(tn?tn.name:'מכשיר אחר'):'המכשיר הזה: '+(devName||'');
+  const names=vr.querySelectorAll('.u4dev:not(.me) .u4dm b');list.forEach((x,i)=>{if(names[i])names[i].textContent=x.name});
+  vr.querySelector('.u4dev.me small').textContent=devName||'';
+  const dg=$('u4diag');if(dg)try{dg.textContent=rcDiagText()}catch(e){}}
+vr.onclick=e=>{const b=e.target.closest('button[data-r]');if(!b)return;const r=b.dataset.r;
+  if(r==='here'){takeOver();setTimeout(remDraw,400);return}
+  if(r==='name'){Promise.resolve(renameDev()).then(()=>setTimeout(remDraw,300));return}
+  if(remote&&r===target)stopControl();else attach(r);setTimeout(remDraw,500);setTimeout(remDraw,2500)};
+setInterval(()=>{if(on&&remOn())remDraw()},2000);
+{const o=setView;setView=function(v){if(remOn()){closeRemote();if(v===view){render();navUpd();return}}return o.apply(this,arguments)}}
+nav.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;
+  if(v==='remote'){remOn()?remDraw():openRemote();return}
+  if(remOn()){closeRemote();if(v===view||(v==='music'&&view==='inbox')){if(v==='music'&&view==='inbox')setView('music');else{render();$('app').scrollTop=0}navUpd();return}}
+  if(v==='music'&&view==='music'&&u4q){u4q='';$('u4si').value='';document.body.classList.remove('u4q');$('u4s').querySelector('button').hidden=true;render();return}
+  setView(v)};
+navUpd=function(){const v=view==='inbox'?'music':view,rm=remOn();nav.querySelectorAll('button').forEach(b=>{const k=b.dataset.v;b.classList.toggle('on',k==='remote'?rm:(!rm&&k===v))});
+  const n=(typeof qList==='function'?qList().length:plist.length),bd=nav.querySelector('.bdg');bd.hidden=!n;bd.textContent=n>99?'99+':n};
 
 if(on){try{tabsR();ui();updGaps();render()}catch(e){}}
 })();
