@@ -912,8 +912,197 @@ body.selmode #okbar{bottom:calc(env(safe-area-inset-bottom,0px) + 150px)!importa
 #chips .chip.addc svg{display:block;flex:none;width:22px;height:22px}
 .chip svg{flex:none}
 </style>
+<style id="ui4">
+/* ===== שכבת עיצוב 4 (מהאב-טיפוס): ניווט למטה, חיפוש, נגן ממוזער ברור, נגן עם לשוניות, תור עם כרטיס "עכשיו" =====
+   פעילה רק כש-body.ui4 (ברירת מחדל). בהגדרות אפשר לחזור לעיצוב הקודם */
+body.ui4{--navh:64px;--sh2:0 10px 30px rgba(20,15,30,.16)}
+:root:not([data-theme="dark"]) body.ui4{--bg:#F6F5F2;--surface:#FFFFFF;--soft:#EFEDE9;--ink:#17161B;--muted:#5D5966;--line:#E4E1DC;--accent:#E11D48;--fill:#E11D48;--hair:#E4E1DC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.ui4{--bg:#0B0B0E;--surface:#17171C;--soft:#24242B;--ink:#F3F2F5;--muted:#A5A1AF;--line:#2A2A32;--accent:#FF4D6D;--fill:#E11D48;--hair:#2A2A32;--sh2:0 10px 30px rgba(0,0,0,.5)}}
+:root[data-theme="dark"] body.ui4{--bg:#0B0B0E;--surface:#17171C;--soft:#24242B;--ink:#F3F2F5;--muted:#A5A1AF;--line:#2A2A32;--accent:#FF4D6D;--fill:#E11D48;--hair:#2A2A32;--sh2:0 10px 30px rgba(0,0,0,.5)}
+body.ui4{background:var(--bg)}
+/* ---- ניווט למטה ---- */
+#bnav{display:none}
+body.ui4 #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:18;height:calc(var(--navh) + env(safe-area-inset-bottom,0px));padding:6px max(8px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-left,0px));background:var(--surface);border-top:1px solid var(--line);justify-content:space-around}
+#bnav button{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;position:relative}
+#bnav button svg{width:24px;height:24px}
+#bnav button.on{color:var(--accent)}
+#bnav .bdg{position:absolute;top:2px;inset-inline-end:calc(50% - 22px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--fill);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+#bnav button.bump svg{animation:u4bump .5s}
+@keyframes u4bump{40%{transform:scale(1.3)}}
+body.ui4 #tabbar{display:none!important}
+body.ui4 #app{bottom:calc(var(--dockh,150px) + 14px + var(--navh) + env(safe-area-inset-bottom,0px))}
+body.ui4.noplay #app{bottom:calc(var(--navh) + env(safe-area-inset-bottom,0px))!important;padding-bottom:16px!important}
+body.ui4.selmode #bnav{display:none}
+body.ui4.selmode #app{bottom:0}
+body.ui4 #player.min{bottom:calc(var(--navh) + env(safe-area-inset-bottom,0px))!important}
+body.ui4:not(.noplay):has(#player.min) #okbar{bottom:calc(var(--dockh,150px) + var(--navh) + 24px)}
+/* ---- כותרת וחיפוש ---- */
+#u4s{display:none}
+body.ui4 #u4s{display:flex;align-items:center;gap:10px;height:46px;margin:6px 0 10px;padding:0 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+#u4s svg{width:20px;height:20px;flex:none}
+#u4s input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;outline:none}
+#u4s button[hidden]{display:none}
+#u4s button{flex:none;width:36px;height:36px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+body.ui4.u4q #chips,body.ui4.u4q #subs,body.ui4.qview #u4s,body.ui4.iview #u4s{display:none!important}
+.u4res{font-size:18px;font-weight:700;margin:4px 2px 8px}
+/* ---- קטגוריות ---- */
+body.ui4 #chips .chip{min-height:40px;padding:0 16px;font-weight:600;border:1px solid var(--line);background:var(--surface)}
+body.ui4 #chips .chip.on{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+body.ui4 #chips .chip.addc{color:var(--accent)}
+/* ---- שורת פעולות ---- */
+body.ui4 .acts.tb{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
+body.ui4 .acts.tb>.sm{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;margin:0!important;border:1px solid var(--line)!important;border-radius:14px!important;background:var(--surface)!important;font-size:13px!important;font-weight:600}
+body.ui4 .acts.tb>.sm svg{width:22px;height:22px}
+/* ---- תיקיות ושירים: אייקון בצבע מלא ---- */
+body.ui4 .fic{background:hsl(var(--fh,350) 62% 46%);color:#fff}
+body.ui4 .cmr .fic,body.ui4 .fpr .fic{background:hsl(var(--fh,350) 62% 46%);color:#fff}
+body.ui4 .fpr.fcat .fic{background:var(--soft);color:var(--ink)}
+body.ui4 .kids{border-inline-start-width:3px;border-inline-start-color:hsl(var(--fh,350) 62% 46% / .55)}
+body.ui4 .item .play{border-radius:12px!important}
+body.ui4 .item.cur .name{color:var(--accent)}
+/* ---- נגן ממוזער: מתאים לבהיר/כהה, פס ברור לגרירה ---- */
+body.ui4 #player.min{left:8px!important;right:8px!important;margin:0 auto;max-width:720px;border-radius:20px!important;border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--ink);box-shadow:var(--sh2)!important;padding:4px 10px 6px!important}
+body.ui4 #player.min::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--ink);opacity:.22;margin:2px auto 2px}
+body.ui4 #player.min .pin{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h t" "s s";align-items:center;column-gap:4px;row-gap:0}
+body.ui4 #player.min .pin>.phead{grid-area:h}
+body.ui4 #player.min .pin>#trans{grid-area:t;display:flex!important;gap:2px;margin:0!important}
+body.ui4 #player.min .pin>.seek{grid-area:s;display:flex!important}
+body.ui4 #player.min #prev,body.ui4 #player.min #fwd,body.ui4 #player.min #pmin,body.ui4 #player.min #pclose{display:none!important}
+body.ui4 #player.min #trans .sm{width:44px!important;height:46px!important;min-width:0!important;padding:0!important;background:transparent!important;color:var(--ink)!important;box-shadow:none!important}
+body.ui4 #player.min #pp{width:46px!important;height:46px!important;min-width:0!important;border-radius:50%!important;background:var(--fill)!important;color:#fff!important}
+body.ui4 #player.min .u4st{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u4st{display:none}
+body.ui4 #player.min .phead .title{margin:0}
+body.ui4 #player.min .phead .u4tw{flex:1;min-width:0}
+body.ui4 #player .seek{gap:8px}
+body.ui4 #player.min .seek span{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
+/* ---- נגן פתוח: שורת כפתורים מהירים ולשוניות ---- */
+.u4chips,.u4tabs,.u4marks,.u4vol{display:none}
+body.ui4 #player:not(.min) .u4chips{display:flex;gap:8px;overflow-x:auto;margin:4px -16px 14px;padding:2px 16px;scrollbar-width:none}
+body.ui4 .u4chips::-webkit-scrollbar{display:none}
+.u4chips button{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.u4chips button svg{width:18px;height:18px;color:var(--muted)}
+.u4chips button.on{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-color:var(--accent);color:var(--accent)}
+.u4chips button.on svg{color:var(--accent)}
+body.ui4 #player:not(.min) .u4vol:not([hidden]){display:block;margin:-4px 0 14px}
+body.ui4 #player:not(.min) .u4tabs{display:flex;gap:4px;padding:4px;margin:0 0 12px;border-radius:14px;background:var(--soft)}
+.u4tabs button{flex:1;min-height:42px;border:0;border-radius:11px;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.u4tabs button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+body.ui4 #player:not(.min) .psec{display:none}
+body.ui4 #player:not(.min) .psec.u4on{display:block}
+body.ui4 #player:not(.min) .u4marks.u4on{display:block}
+body.ui4 #player #marks{display:none!important}
+body.ui4 #player:not(.min) .psec h4{display:none}
+body.ui4 #player .psec.u4play{display:none!important}
+/* סימניות כרשימה */
+.u4mr{display:flex;align-items:center;gap:4px;min-height:52px;border-bottom:1px solid var(--line)}
+.u4mr:last-of-type{border-bottom:0}
+.u4mr .u4mm{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;border:0;background:transparent;color:var(--ink);font:inherit;text-align:start;min-height:48px;justify-content:center;cursor:pointer}
+.u4mr .u4mm b{font-size:15.5px;font-weight:600}.u4mr .u4mm small{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.u4mr>button:not(.u4mm){flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.u4mr>button svg{width:20px;height:20px}
+.u4add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;margin-top:10px;border:2px dashed var(--accent);border-radius:14px;background:transparent;color:var(--accent);font:inherit;font-weight:700;cursor:pointer}
+.u4hint{font-size:13.5px;color:var(--muted);line-height:1.5;margin:4px 2px 0}
+/* קטע: כפתור אחד שמתקדם, וקצוות לגרירה על הפס */
+.u4smart{display:flex;align-items:center;gap:14px;width:100%;min-height:70px;padding:0 14px;border:2px dashed var(--accent);border-radius:16px;background:transparent;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.u4smart>b{flex:none;width:42px;height:42px;border-radius:50%;background:var(--fill);color:#fff;display:grid;place-items:center;font-size:18px}
+.u4smart span{font-size:16px;font-weight:700}.u4smart small{display:block;font-size:13px;font-weight:500;color:var(--muted)}
+.u4smart.on{border-style:solid;background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+.u4hnd{position:absolute;top:-12px;height:64px;width:36px;margin-left:-18px;z-index:5;touch-action:none;cursor:ew-resize;pointer-events:auto}
+.u4hnd::before{content:"";position:absolute;top:14px;bottom:0;left:16px;width:4px;border-radius:2px;background:var(--accent)}
+.u4hnd::after{content:attr(data-h);position:absolute;top:-8px;left:6px;width:24px;height:24px;border-radius:50%;background:var(--fill);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+body.ui4 #player.min .u4hnd,body.ui4 #player.min #gapbar,body.ui4 #player.min #ov3{display:none!important}
+body.ui4 #player:not(.min) #sk{margin-top:16px}
+/* ---- תור: כרטיס "עכשיו", הגדרות ורווחים ---- */
+.u4hero{border-radius:22px;padding:14px;margin:4px 0 12px;background:color-mix(in srgb,var(--c,#E11D48) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--c,#E11D48) 30%,var(--line))}
+.u4hero.gap{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-color:var(--accent)}
+.u4h1{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.u4h2{display:flex;align-items:center;gap:12px}
+.u4h2 .u4art{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.u4h2 .u4art svg{width:24px;height:24px}
+.u4h2 .u4t{flex:1;min-width:0}.u4h2 .u4t b{display:block;font-size:18px;font-weight:700;line-height:1.3}.u4h2 .u4t small{font-size:13px;color:var(--muted)}
+.u4h2 .u4go{flex:none;width:58px;height:58px;border:0;border-radius:50%;background:var(--fill);color:#fff;display:grid;place-items:center;cursor:pointer}
+.u4h2 .u4go svg{width:26px;height:26px}
+.u4cnt{flex:none;width:58px;height:58px;border-radius:16px;background:var(--fill);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.u4cnt b{font-size:24px;font-variant-numeric:tabular-nums}.u4cnt small{font-size:11px;opacity:.9}
+.u4bar{height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 12%,transparent);margin:12px 0 10px;overflow:hidden;direction:ltr}
+.u4bar i{display:block;height:100%;width:0;background:var(--fill);transition:width .25s linear}
+.u4h3{font-size:13px;color:var(--muted);line-height:1.45}
+.u4h3 b{color:var(--ink);font-weight:600}
+body.ui4 .qbar.u4q{display:grid!important;grid-template-columns:1fr;gap:8px;margin:0 0 12px}
+body.ui4 .qbar.u4q>.btn{display:none}
+body.ui4 .qbar.u4q .qauto,body.ui4 .qbar.u4q .qdg{margin:0;min-height:58px;border-radius:16px;border:1px solid var(--line);background:var(--surface);text-align:start;padding:8px 12px;display:flex;align-items:center;gap:8px}
+body.ui4 .qbar.u4q .qdg[hidden]{display:flex!important;opacity:.45;pointer-events:none}
+body.ui4 .qbar.u4q .qdg{flex-direction:column;align-items:flex-start;justify-content:center;font-size:14px;font-weight:600;color:var(--ink)}
+body.ui4 .qbar.u4q .qdg small{font-size:12px;color:var(--muted);font-weight:500}
+.u4qh{display:flex;align-items:baseline;justify-content:space-between;margin:6px 2px 8px}
+.u4qh b{font-size:18px;font-weight:700}
+.u4qh button{min-height:36px;border:0;background:transparent;color:var(--accent);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+body.ui4 .qh{display:none}
+/* רווח בין תרגילים: תמיד רואים, ובזמן הרווח הוא סופר לאחור */
+body.ui4 .qgp{display:inline-flex;align-items:center;gap:6px;min-height:34px}
+body.ui4 .qgp::before{content:"";width:14px;height:14px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat}
+body.ui4 .qgap.u4stop .qgp{border-style:dashed;color:var(--muted)}
+body.ui4 .qgap.u4live .qgl{display:none}
+.u4live-b{display:none}
+body.ui4 .qgap.u4live .u4live-b{display:flex;align-items:center;gap:8px;position:relative;overflow:hidden;padding:6px 6px 6px 6px;padding-inline-start:14px;border:1.5px solid var(--accent);border-radius:16px;background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.u4live-b span{flex:1;font-size:14px;font-weight:600;color:var(--accent)}
+.u4live-b span b{font-size:18px;font-variant-numeric:tabular-nums}
+.u4live-b button{flex:none;min-height:38px;padding:0 14px;border:0;border-radius:12px;background:var(--fill);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.u4live-b i{position:absolute;bottom:0;left:0;height:3px;background:var(--fill);transition:width .25s linear}
+.u4addq{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;margin-top:12px;border:0;border-radius:18px;background:var(--fill);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.u4addq svg{width:24px;height:24px}
+body.ui4.qview #list>.btn.ghost:last-child{display:none}
+/* ---- הוספה לתור: רשימה אחת פשוטה ---- */
+.u4pk{position:fixed;inset:0;z-index:95}
+.u4pk .scr{position:absolute;inset:0;background:rgba(0,0,0,.42);animation:ovIn .2s;transition:opacity .2s}
+.u4pk .bd{position:absolute;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 4%);max-width:720px;margin:0 auto;background:var(--bg);border-radius:24px 24px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:shUp .3s cubic-bezier(.2,0,0,1)}
+.u4pk .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:10px auto 4px;touch-action:none}
+.u4pk .hd{display:flex;align-items:center;justify-content:space-between;padding:2px 16px 10px;touch-action:none}
+.u4pk .hd b{font-size:21px;font-weight:800}.u4pk .hd small{display:block;color:var(--muted);font-size:13px}
+.u4pk .hd button{min-height:42px;padding:0 18px;border:0;border-radius:12px;background:var(--fill);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.u4pk .sr{display:flex;align-items:center;gap:10px;height:46px;margin:0 16px 10px;padding:0 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.u4pk .sr svg{width:20px;height:20px}
+.u4pk .sr input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;outline:none}
+.u4pk .cc{display:flex;gap:8px;overflow-x:auto;padding:0 16px 8px;scrollbar-width:none}
+.u4pk .cc .chip{min-height:40px;padding:0 16px;font-weight:600}
+.u4pk .cc .chip.on{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.u4pk .pc{flex:1;overflow-y:auto;padding:0 16px calc(30px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+.u4pk .grp{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.u4pk .grp .fic{width:36px;height:36px;border-radius:10px}
+.u4pk .grp .fic svg{width:18px;height:18px}
+.u4pk .grp b{flex:1;font-size:16px;font-weight:600}
+.u4pk .grp small{font-size:13px;color:var(--muted);background:var(--soft);border-radius:8px;padding:1px 8px}
+.u4pk .grp .chv{display:inline-flex;color:var(--muted);transition:transform .2s}
+.u4pk .grp .chv svg{width:18px;height:18px}
+.u4pk .grp.on .chv{transform:rotate(-90deg)}
+.u4pk .in{margin-inline-start:16px;padding-inline-start:16px;border-inline-start:3px solid var(--line)}
+.u4pk .row{display:flex;align-items:center;gap:10px;min-height:62px;border-bottom:1px solid var(--line)}
+.u4pk .row .art{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.u4pk .row .art svg{width:18px;height:18px}
+.u4pk .row .mt{flex:1;min-width:0}.u4pk .row .mt b{display:block;font-size:15.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u4pk .row .mt small{font-size:12.5px;color:var(--muted)}
+.u4pk .row .ok{color:#16a34a;font-weight:700}
+.u4pk .row .add{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .15s}
+.u4pk .row .add svg{width:20px;height:20px}
+.u4pk .row .add.fl{background:#16a34a;color:#fff;transform:scale(1.1)}
+.u4pk .emp{padding:28px 10px;text-align:center;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){#bnav button.bump svg{animation:none}}
+body.ui4 #player.min #mprog{display:none!important}
+/* טלפון לרוחב: סרגל ניווט נמוך, ונגן ממוזער בשורה אחת */
+@media (orientation:landscape) and (max-height:500px){
+  body.ui4{--navh:48px}
+  #bnav button{min-height:44px}
+  #bnav button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  body.ui4 #player.min::before{display:none}
+  body.ui4 #player.min .pin{grid-template-columns:minmax(150px,1fr) minmax(0,1.7fr) auto;grid-template-areas:"h s t"}
+  body.ui4 #player.min .u4st{display:none!important}
+  body.ui4 #player.min{padding:2px 10px!important}
+}
+</style>
 </head>
 <body>
+<script>try{if(localStorage.getItem('ui4')!=='0')document.body.classList.add('ui4')}catch(e){document.body.classList.add('ui4')}</script>
 <div id="app"><header class="top">
   <div class="tt"><h1>ספריית שמע לאימונים</h1><button id="syncpill" class="spill" aria-label="מצב סנכרון והגדרות"><span class="sp"><i></i><span></span></span></button></div>
   <button id="inbtn" class="hbtn" aria-label="יבוא מוואטסאפ"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4.5"/><path d="M4 13.5h4l1.5 2.5h5l1.5-2.5h4"/><path d="M12 3.5v8.5m-3.5-3.5L12 12l3.5-3.5"/></svg><span class="bdg" hidden></span></button>
@@ -3264,9 +3453,9 @@ if(MS){const H=(a,f)=>{try{MS.setActionHandler(a,f)}catch(e){}};
   ['play','pause','stop','seekto','seekbackward','seekforward'].forEach(a=>H(a,null));
   H('nexttrack',()=>$('next').click());H('previoustrack',()=>$('prev').click());
   ['play','loadedmetadata','durationchange'].forEach(ev=>au.addEventListener(ev,()=>msMeta()))}
-const APP_VER=220;
+const APP_VER=221;
 /* מה חדש בכל גרסה (מוצג פעם אחת אחרי עדכון) */
-const CHANGES={220:['יבוא מוואטסאפ: המיון לתיקיות כבר לא קורה לבד. בוחרים "מיון עכשיו" או "מיון אוטומטי" בראש היבוא','אחרי מיון מופיע פירוט של מה הלך לאיזו תיקייה'],219:['הדבקת הודעה קולית: המקלדת נפתחת, ואפשר להדביק גם מההצעה שמעל המקלדת'],218:['הדבקת הודעה קולית: ניסיון נוסף לקרוא את הקובץ, והודעה שמראה מה הגיע אם זה לא עבד'],217:['הוספת מוזיקות ← "הדבקה": מעתיקים הודעה קולית בוואטסאפ ומדביקים, והיא נכנסת כמוזיקה'],216:['אייפון: אחרי שינוי עוצמה מרחוק, עצירה והפעלה ממשיכות מהנקודה האחרונה ששמעת (בלי לחזור אחורה)'],215:['אייפון: אחרי שינוי עוצמה מרחוק, עצירה והפעלה ממשיכות בדיוק מהנקודה ששמעת (בלי קפיצה קדימה)'],214:['שליטה מרחוק: אם הצליל במכשיר המנגן נעלם אחרי שינוי עוצמה, מופיעה בו הודעה "אין צליל? לחץ כאן", ולחיצה אחת מחזירה את הצליל (בלי לפתוח מחדש)'],213:['כמה מכשירים יכולים לשלוט באותו מכשיר: כשאחד מפסיק לשלוט, השליטה של האחרים ממשיכה כרגיל'],212:['שם מכשיר: שינוי שם מתעדכן מיד גם ברשימת המכשירים של המנהל','אותו טלפון באפליקציה ובדפדפן: השם מוצע אוטומטית, ושני החיבורים מופיעים כמכשיר אחד עם שם אחד'],211:['שיר חדש מקבל את האורך שלו מיד כשמוסיפים אותו'],210:['תור התרגילים שייך לכל מכשיר בנפרד','בשליטה מרחוק רואים ועורכים את התור של המכשיר שנשלט'],209:['שיר מהספרייה או מתיקייה נעצר כשהוא נגמר. מעבר אוטומטי לבא קורה רק בתור התרגילים'],208:['בקשת גישה בלי קוד: מספיק לכתוב שם, בלי שם ספרייה','הגנה מלחיצה שנופלת על "עצירה" או "סגירה" בזמן שהנגן נפתח או מתכווץ'],207:['למנהל: אישור מכשירים בלי קוד (המכשיר שולח בקשה, והמנהל מאשר בהגדרות)','למנהל: הרשאות לפי קבוצה, למשל מכשיר שרואה רק את 11-16'],206:['שינוי עוצמה מרחוק (באייפון, ובאנדרואיד מעל 100%) בלי עצירה רגעית במוזיקה'],205:['למנהל: יומן שינויים בהגדרות, מה השתנה בספרייה ועל ידי איזה מכשיר','שליטה מרחוק: אין יותר עצירה רגעית במוזיקה כשמתחילים לשלוט באייפון שמנגן'],204:['בפתיחה: הספרייה ומצב הסנכרון מופיעים מיד, בלי "מתחבר…". החיבור לענן ממשיך ברקע'],203:['פתיחה מהירה: רשימת השירים מופיעה מיד כשהאפליקציה נפתחת, והחיבור לענן מהיר יותר'],202:['תיקון: לחיצה שנקלטה מתחת למקום שנגעת (באייפון, אחרי מקלדת, בחירת קבצים או חזרה לאפליקציה)'],201:['חסימת מכשיר חוסמת רק את הגישה לספרייה בענן: שירי הספרייה יורדים ממנו, אבל אפשר להמשיך להשתמש באפליקציה עם שירים מהמכשיר'],200:['בהגדרות: מנהל הספרייה רואה את המכשירים שמחוברים לספרייה ויכול לחסום מכשיר'],199:['בתור: מתג "הפעלה אוטומטית". כבוי: אחרי כל תרגיל הנגן עוצר, והתרגיל הבא מחכה ללחיצה'],198:['בתוך תיקייה: "הוספת מוזיקות" ← "משיכה מהיבוא". המוזיקות מהיבוא ששמן מתאים לתיקייה מופיעות למעלה ומסומנות, ובוחרים מה למשוך'],197:['מכשיר שנשלט ממכשיר אחר: המסך שלו נשאר דלוק כל זמן השליטה, גם כשהמוזיקה עצורה'],196:['שיר שעוד לא ירד למכשיר מתחיל לנגן כמעט מיד, תוך כדי הורדה מהענן (mp3, wav, ogg)'],195:['שיר שעדיין לא ירד למכשיר מתנגן ישר מהענן: הוא יורד מיד, וכפתור ההפעלה פועם עד שהוא מתחיל (במקום שקט)'],194:['אחרי כמה שניות של עצירה כשהטלפון נעול, הנגן יורד מהמסך הנעול (באייפון הוא כבר לא עובד אחרי עצירה ארוכה). השיר מחכה באפליקציה באותה נקודה'],193:['אייפון: האפליקציה מסמנת את עצמה כנגן מוזיקה, כדי שהמסך הנעול יישאר שלה גם אחרי עצירה'],192:['אייפון: הפעלה מהמסך הנעול אחרי עצירה מחזירה גם את הצליל (אחרי שינוי עוצמה מהאפליקציה)'],191:['הפעלה ועצירה במסך הנעול מטופלות ע"י הטלפון עצמו, כמו בכל נגן: גם אחרי עצירה ארוכה','פס ההתקדמות מראה את הנקודה שבה עצרת'],190:['הנגן במסך הנעול עובד כמו נגן רגיל: הפעלה ועצירה משפיעות ישירות על השיר באפליקציה, בלי טריקים'],189:['הנגן במסך הנעול: הכפתורים מראים נכון אם השיר מתנגן או עצור, והנגן לא נעלם כשפותחים את הטלפון','בזמן עצירה במסך הנעול רואים ⏸ ליד שם השיר'],188:['הנגן במסך הנעול נשמר זמן ארוך יותר בזמן עצירה','בהגדרות, למטה: יומן קצר של מה שקרה לנגן במסך הנעול'],187:['הפעלה מהמסך הנעול אחרי עצירה ממשיכה את השיר (ולא עוברת לאפל מיוזיק)'],186:['באייפון: הנגן נשאר במסך הנעול גם כשהמוזיקה עצורה (עד חצי שעה)'],185:['הנגן לא נסגר יותר כשיוצאים מהאפליקציה: חוזרים לאותו שיר ולאותה נקודה','עדכון גרסה לא קורה יותר באמצע, כשהאפליקציה ברקע'],184:['הפעלה מהמסך הנעול מחזירה את המוזיקה לנגן מיד (בלי ספירה לאחור)'],183:['המוזיקה ממשיכה גם כשיוצאים מהאפליקציה או נועלים את הטלפון','במסך הנעול רואים את שם המוזיקה, ואפשר לעצור, להפעיל, לעבור לבא ולקפוץ בשיר','הפסקה בין שירים בתור נמשכת בזמן גם כשהטלפון נעול'],182:['בהוספת מוזיקה חדשה נפתח חלון לשינוי השם','אם השם מתאים לתיקייה קיימת (למשל של צוות), מוצע לצרף אליה'],181:['בזמן העלאה או הורדה של מוזיקות המסך נשאר דלוק, ולמעלה מופיע כמה נשאר','אם האפליקציה נסגרה באמצע העלאה, היא ממשיכה לבד בפתיחה הבאה'],180:['הבר בנגן זז חלק, בלי קפיצות בין שניות','בזמן גרירת הבר יש שקט, והשיר ממשיך מהנקודה שעזבת'],179:['עוצמה מ-10% עד 130%: מעל 100% זו הגברה, עם מגביל שמונע צליל שבור','באנדרואיד מערכת השמע (האיטית יותר) נכנסת לפעולה רק מעל 100%'],178:['כשחוזרים לשלוט במכשיר, העוצמה חוזרת לבד לעוצמה האחרונה שהגדרת לו מרחוק'],177:['העוצמה שהגדרת מרחוק באייפון נשארת גם כשהטלפון ששולט נעול או מנותק'],176:['אייפון: מצב איטי רק בזמן שליטה מרחוק. העוצמה שהגדרת מרחוק נשארת עד שמפסיקים את השליטה, ואז חוזרת לכפתורי הצד','הוסר הכפתור "תגובה מיידית"'],175:['בנגן: פס עוצמה למכשיר עצמו (גם אחרי שינוי מרחוק)','הבר לא קופץ בזמן קפיצה בשיר באייפון'],174:['קפיצה בשיר באייפון אחרי שינוי עוצמה: לא שומעים יותר כמה שניות מהנקודה הקודמת'],173:['בהגדרות: "השאר את המסך דלוק" ו"בדיקת עדכון"'],172:['קפיצה בשיר אחרי שינוי עוצמה מרחוק: הבר לא קופץ אחורה, ולא שומעים את הנקודה הישנה','הודעה כזו אחרי כל עדכון'],
+const CHANGES={221:['עיצוב חדש: ספרייה, תור ושליטה מרחוק בסרגל למטה, וחיפוש בראש הספרייה','נגן ממוזער ברור יותר: מצב (מתנגן, בהשהיה, רווח), והחלקה למעלה פותחת את הנגן','בנגן: כפתורים מהירים (מהירות, ספירה, לופ, סימנייה, עוצמה, מצב גדול) ולשוניות: קטעים, סימניות, ריצה והערות. את A ו-B של קטע אפשר לגרור על הפס','בתור: כרטיס עם התרגיל הנוכחי והבא, רווח שסופר לאחור בין התרגילים, ו"הוספת תרגילים" חדשה ופשוטה','אפשר לחזור לעיצוב הקודם בהגדרות ← "העיצוב החדש"'],220:['יבוא מוואטסאפ: המיון לתיקיות כבר לא קורה לבד. בוחרים "מיון עכשיו" או "מיון אוטומטי" בראש היבוא','אחרי מיון מופיע פירוט של מה הלך לאיזו תיקייה'],219:['הדבקת הודעה קולית: המקלדת נפתחת, ואפשר להדביק גם מההצעה שמעל המקלדת'],218:['הדבקת הודעה קולית: ניסיון נוסף לקרוא את הקובץ, והודעה שמראה מה הגיע אם זה לא עבד'],217:['הוספת מוזיקות ← "הדבקה": מעתיקים הודעה קולית בוואטסאפ ומדביקים, והיא נכנסת כמוזיקה'],216:['אייפון: אחרי שינוי עוצמה מרחוק, עצירה והפעלה ממשיכות מהנקודה האחרונה ששמעת (בלי לחזור אחורה)'],215:['אייפון: אחרי שינוי עוצמה מרחוק, עצירה והפעלה ממשיכות בדיוק מהנקודה ששמעת (בלי קפיצה קדימה)'],214:['שליטה מרחוק: אם הצליל במכשיר המנגן נעלם אחרי שינוי עוצמה, מופיעה בו הודעה "אין צליל? לחץ כאן", ולחיצה אחת מחזירה את הצליל (בלי לפתוח מחדש)'],213:['כמה מכשירים יכולים לשלוט באותו מכשיר: כשאחד מפסיק לשלוט, השליטה של האחרים ממשיכה כרגיל'],212:['שם מכשיר: שינוי שם מתעדכן מיד גם ברשימת המכשירים של המנהל','אותו טלפון באפליקציה ובדפדפן: השם מוצע אוטומטית, ושני החיבורים מופיעים כמכשיר אחד עם שם אחד'],211:['שיר חדש מקבל את האורך שלו מיד כשמוסיפים אותו'],210:['תור התרגילים שייך לכל מכשיר בנפרד','בשליטה מרחוק רואים ועורכים את התור של המכשיר שנשלט'],209:['שיר מהספרייה או מתיקייה נעצר כשהוא נגמר. מעבר אוטומטי לבא קורה רק בתור התרגילים'],208:['בקשת גישה בלי קוד: מספיק לכתוב שם, בלי שם ספרייה','הגנה מלחיצה שנופלת על "עצירה" או "סגירה" בזמן שהנגן נפתח או מתכווץ'],207:['למנהל: אישור מכשירים בלי קוד (המכשיר שולח בקשה, והמנהל מאשר בהגדרות)','למנהל: הרשאות לפי קבוצה, למשל מכשיר שרואה רק את 11-16'],206:['שינוי עוצמה מרחוק (באייפון, ובאנדרואיד מעל 100%) בלי עצירה רגעית במוזיקה'],205:['למנהל: יומן שינויים בהגדרות, מה השתנה בספרייה ועל ידי איזה מכשיר','שליטה מרחוק: אין יותר עצירה רגעית במוזיקה כשמתחילים לשלוט באייפון שמנגן'],204:['בפתיחה: הספרייה ומצב הסנכרון מופיעים מיד, בלי "מתחבר…". החיבור לענן ממשיך ברקע'],203:['פתיחה מהירה: רשימת השירים מופיעה מיד כשהאפליקציה נפתחת, והחיבור לענן מהיר יותר'],202:['תיקון: לחיצה שנקלטה מתחת למקום שנגעת (באייפון, אחרי מקלדת, בחירת קבצים או חזרה לאפליקציה)'],201:['חסימת מכשיר חוסמת רק את הגישה לספרייה בענן: שירי הספרייה יורדים ממנו, אבל אפשר להמשיך להשתמש באפליקציה עם שירים מהמכשיר'],200:['בהגדרות: מנהל הספרייה רואה את המכשירים שמחוברים לספרייה ויכול לחסום מכשיר'],199:['בתור: מתג "הפעלה אוטומטית". כבוי: אחרי כל תרגיל הנגן עוצר, והתרגיל הבא מחכה ללחיצה'],198:['בתוך תיקייה: "הוספת מוזיקות" ← "משיכה מהיבוא". המוזיקות מהיבוא ששמן מתאים לתיקייה מופיעות למעלה ומסומנות, ובוחרים מה למשוך'],197:['מכשיר שנשלט ממכשיר אחר: המסך שלו נשאר דלוק כל זמן השליטה, גם כשהמוזיקה עצורה'],196:['שיר שעוד לא ירד למכשיר מתחיל לנגן כמעט מיד, תוך כדי הורדה מהענן (mp3, wav, ogg)'],195:['שיר שעדיין לא ירד למכשיר מתנגן ישר מהענן: הוא יורד מיד, וכפתור ההפעלה פועם עד שהוא מתחיל (במקום שקט)'],194:['אחרי כמה שניות של עצירה כשהטלפון נעול, הנגן יורד מהמסך הנעול (באייפון הוא כבר לא עובד אחרי עצירה ארוכה). השיר מחכה באפליקציה באותה נקודה'],193:['אייפון: האפליקציה מסמנת את עצמה כנגן מוזיקה, כדי שהמסך הנעול יישאר שלה גם אחרי עצירה'],192:['אייפון: הפעלה מהמסך הנעול אחרי עצירה מחזירה גם את הצליל (אחרי שינוי עוצמה מהאפליקציה)'],191:['הפעלה ועצירה במסך הנעול מטופלות ע"י הטלפון עצמו, כמו בכל נגן: גם אחרי עצירה ארוכה','פס ההתקדמות מראה את הנקודה שבה עצרת'],190:['הנגן במסך הנעול עובד כמו נגן רגיל: הפעלה ועצירה משפיעות ישירות על השיר באפליקציה, בלי טריקים'],189:['הנגן במסך הנעול: הכפתורים מראים נכון אם השיר מתנגן או עצור, והנגן לא נעלם כשפותחים את הטלפון','בזמן עצירה במסך הנעול רואים ⏸ ליד שם השיר'],188:['הנגן במסך הנעול נשמר זמן ארוך יותר בזמן עצירה','בהגדרות, למטה: יומן קצר של מה שקרה לנגן במסך הנעול'],187:['הפעלה מהמסך הנעול אחרי עצירה ממשיכה את השיר (ולא עוברת לאפל מיוזיק)'],186:['באייפון: הנגן נשאר במסך הנעול גם כשהמוזיקה עצורה (עד חצי שעה)'],185:['הנגן לא נסגר יותר כשיוצאים מהאפליקציה: חוזרים לאותו שיר ולאותה נקודה','עדכון גרסה לא קורה יותר באמצע, כשהאפליקציה ברקע'],184:['הפעלה מהמסך הנעול מחזירה את המוזיקה לנגן מיד (בלי ספירה לאחור)'],183:['המוזיקה ממשיכה גם כשיוצאים מהאפליקציה או נועלים את הטלפון','במסך הנעול רואים את שם המוזיקה, ואפשר לעצור, להפעיל, לעבור לבא ולקפוץ בשיר','הפסקה בין שירים בתור נמשכת בזמן גם כשהטלפון נעול'],182:['בהוספת מוזיקה חדשה נפתח חלון לשינוי השם','אם השם מתאים לתיקייה קיימת (למשל של צוות), מוצע לצרף אליה'],181:['בזמן העלאה או הורדה של מוזיקות המסך נשאר דלוק, ולמעלה מופיע כמה נשאר','אם האפליקציה נסגרה באמצע העלאה, היא ממשיכה לבד בפתיחה הבאה'],180:['הבר בנגן זז חלק, בלי קפיצות בין שניות','בזמן גרירת הבר יש שקט, והשיר ממשיך מהנקודה שעזבת'],179:['עוצמה מ-10% עד 130%: מעל 100% זו הגברה, עם מגביל שמונע צליל שבור','באנדרואיד מערכת השמע (האיטית יותר) נכנסת לפעולה רק מעל 100%'],178:['כשחוזרים לשלוט במכשיר, העוצמה חוזרת לבד לעוצמה האחרונה שהגדרת לו מרחוק'],177:['העוצמה שהגדרת מרחוק באייפון נשארת גם כשהטלפון ששולט נעול או מנותק'],176:['אייפון: מצב איטי רק בזמן שליטה מרחוק. העוצמה שהגדרת מרחוק נשארת עד שמפסיקים את השליטה, ואז חוזרת לכפתורי הצד','הוסר הכפתור "תגובה מיידית"'],175:['בנגן: פס עוצמה למכשיר עצמו (גם אחרי שינוי מרחוק)','הבר לא קופץ בזמן קפיצה בשיר באייפון'],174:['קפיצה בשיר באייפון אחרי שינוי עוצמה: לא שומעים יותר כמה שניות מהנקודה הקודמת'],173:['בהגדרות: "השאר את המסך דלוק" ו"בדיקת עדכון"'],172:['קפיצה בשיר אחרי שינוי עוצמה מרחוק: הבר לא קופץ אחורה, ולא שומעים את הנקודה הישנה','הודעה כזו אחרי כל עדכון'],
   171:['הבר האדום זז מיד עם האצבע, והקפיצה בשיר מהירה יותר'],
   170:['שינוי עוצמה מרחוק עובד באייפון'],
   169:['שורת אבחון לעוצמה בשליטה מרחוק'],
@@ -3353,6 +3542,223 @@ setTimeout(()=>{try{whatsNew()}catch(e){}},0);
     pin.append(sec('קטעים וחזרות',[loopRow,$('segs')]),sec('השמעה',[playRow,gotoRow]),sec('תיעוד ריצה',[runRow],'nofull'),sec('הערות',[$('note')],'nofull'));
     gotoRow&&gotoRow.classList.remove('nofull');
   }
+})();
+</script>
+<script>
+/* ===== עיצוב 4 (מהאב-טיפוס). שכבה מעל הלוגיקה הקיימת: לא משנה איך דברים נשמרים או מסתנכרנים.
+   כבוי (localStorage ui4=0) הכול חוזר לעיצוב הקודם ===== */
+(function(){
+let on=true;try{on=localStorage.getItem('ui4')!=='0'}catch(e){}
+window.UI4=on;document.body.classList.toggle('ui4',on);
+const SV=p=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const I={lib:SV('<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>'),
+ queue:SV('<path d="M21 15V6"/><circle cx="18.5" cy="15.5" r="2.5"/><path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/>'),
+ remote:SV('<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>'),
+ search:SV('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),x:SV('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'),
+ gauge:SV('<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>'),timer:SV('<path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/>'),
+ repeat:SV('<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>'),
+ flag:SV('<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>'),
+ vol:SV('<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>'),
+ expand:SV('<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>'),
+ play:'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/></svg>',
+ more:SV('<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>'),plus:SV('<path d="M5 12h14"/><path d="M12 5v14"/>'),
+ check:SV('<path d="M20 6 9 17l-5-5"/>'),music:SV('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'),
+ folder:SV('<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>'),
+ chev:SV('<path d="m15 18-6-6 6-6"/>')};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- הגדרות: מעבר בין העיצובים ---------- */
+new MutationObserver(()=>{const s=document.querySelector('.shov .sheet');if(!s||s.querySelector('#u4tg'))return;const aw=s.querySelector('#awk');if(!aw)return;
+  const b=document.createElement('button');b.className='gr gtg'+(on?'':' off');b.id='u4tg';b.setAttribute('role','switch');b.setAttribute('aria-checked',on);
+  b.innerHTML='<div class="k">העיצוב החדש<small>ניווט למטה, חיפוש, נגן עם לשוניות. כבוי: חוזרים לעיצוב הקודם</small></div><span class="tgl"><i></i></span>';b.dataset.ic=b.textContent;
+  b.onclick=()=>{try{localStorage.setItem('ui4',on?'0':'1')}catch(e){}try{plSave()}catch(e){}location.reload()};aw.after(b)}).observe(document.body,{childList:true});
+
+if(!on)return;
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;e.dataset.ic='1';return e};
+const hueOfName=n=>{try{return hueOf(n)}catch(e){return 350}};
+
+/* ---------- ניווט למטה ---------- */
+const nav=el('nav');nav.id='bnav';nav.setAttribute('aria-label','ניווט');
+nav.innerHTML='<button data-v="music">'+I.lib+'<span>ספרייה</span></button><button data-v="queue">'+I.queue+'<span>תור תרגילים</span><b class="bdg" hidden></b></button><button data-v="remote">'+I.remote+'<span>שליטה מרחוק</span></button>';
+nav.querySelectorAll('button').forEach(b=>b.dataset.ic=b.textContent);
+document.body.appendChild(nav);
+nav.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;
+  if(v==='remote'){try{pickSource()}catch(x){}return}
+  if(v==='music'&&view==='music'&&u4q){u4q='';$('u4si').value='';render();return}
+  setView(v)};
+function navUpd(){if(!on)return;const v=view==='inbox'?'music':view;nav.querySelectorAll('button').forEach(b=>{const k=b.dataset.v;b.classList.toggle('on',k==='remote'?!!remote:(k===v&&!(remote&&false)))});
+  const n=(typeof qList==='function'?qList().length:plist.length),bd=nav.querySelector('.bdg');bd.hidden=!n;bd.textContent=n>99?'99+':n}
+{const o=tabsR;tabsR=function(){const r=o.apply(this,arguments);try{navUpd()}catch(e){}return r}}
+{const o=flyToQueue;flyToQueue=function(from){if(!on)return o(from);const b=nav.querySelector('[data-v="queue"]');if(!b||!from||!from.isConnected)return;
+  const a=from.getBoundingClientRect(),t=b.getBoundingClientRect();const d=document.createElement('div');d.className='fly';d.style.left=(a.left+a.width/2-9)+'px';d.style.top=(a.top+a.height/2-9)+'px';document.body.appendChild(d);
+  const dx=t.left+t.width/2-(a.left+a.width/2),dy=t.top+14-(a.top+a.height/2);
+  d.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+dx*.45+'px,'+(dy*.45-46)+'px) scale(1.25)',offset:.45},{transform:'translate('+dx+'px,'+dy+'px) scale(.3)',opacity:.35}],{duration:650,easing:'cubic-bezier(.4,.1,.3,1)'}).onfinish=()=>{d.remove();b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');navUpd()}}}
+
+/* ---------- חיפוש בספרייה ---------- */
+window.u4q='';
+const sb=el('label');sb.id='u4s';sb.innerHTML=I.search+'<input id="u4si" type="text" placeholder="חיפוש מוזיקה, צוות או תיקייה" autocomplete="off" enterkeyhint="search" aria-label="חיפוש בספרייה"><button type="button" aria-label="ניקוי החיפוש" hidden>'+I.x+'</button>';
+$('vmusic').insertBefore(sb,$('chips'));
+const si=sb.querySelector('input'),sx=sb.querySelector('button');
+si.addEventListener('input',()=>{u4q=si.value.trim();sx.hidden=!u4q;document.body.classList.toggle('u4q',!!u4q);render()});
+sx.onclick=()=>{si.value='';u4q='';sx.hidden=true;document.body.classList.remove('u4q');render();si.focus()};
+{const o=render;render=function(){
+  if(on&&u4q&&view==='music'){if(Date.now()<animUntil){return o.apply(this,arguments)}
+    tabsR();$('chips').innerHTML='';$('subs').innerHTML='';const L=$('list');L.innerHTML='';const q=u4q.toLowerCase();
+    const res=items.filter(i=>i.cat!==INBOX&&!hiddenC.has(i.cat)&&((i.name||'')+' '+(i.sub||'')+' '+i.cat).toLowerCase().includes(q));
+    const h=el('div','u4res');h.textContent=res.length?(res.length===1?'תוצאה אחת':res.length+' תוצאות'):'לא נמצא';L.appendChild(h);
+    if(!res.length){const e=el('div','empty');e.textContent='לא נמצאה מוזיקה, צוות או תיקייה בשם הזה';L.appendChild(e)}
+    const f0=filter;filter='הכול';try{res.forEach(it=>mkRow(it,L))}finally{filter=f0}pad();return}
+  return o.apply(this,arguments)}}
+
+/* ---------- נגן ממוזער: שורת מצב, פס התקדמות, החלקה למעלה ---------- */
+const ph=document.querySelector('#player .phead'),tw=el('div','u4tw');ph.insertBefore(tw,$('ptitle'));tw.appendChild($('ptitle'));const stx=el('span','u4st');stx.id='u4st';tw.appendChild(stx);
+{let y0=null;ph.addEventListener('pointerdown',e=>{if(!on||!$('player').classList.contains('min')||e.target.closest('button'))return;y0=e.clientY});
+  addEventListener('pointerup',e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(dy<-30&&$('player').classList.contains('min'))setMin(false)})}
+
+/* ---------- נגן פתוח: כפתורים מהירים ולשוניות ---------- */
+const pin=document.querySelector('#player .pin'),tr=$('trans');
+const chips=el('div','u4chips');chips.innerHTML=
+  '<button data-c="spd">'+I.gauge+'<span></span></button><button data-c="cd">'+I.timer+'<span></span></button><button data-c="loop">'+I.repeat+'<span></span></button>'+
+  '<button data-c="mark">'+I.flag+'<span>סימנייה</span></button><button data-c="vol">'+I.vol+'<span></span></button><button data-c="big">'+I.expand+'<span>מצב גדול</span></button>';
+chips.querySelectorAll('button').forEach(b=>b.dataset.ic='1');
+const vbox=el('div','u4vol');vbox.hidden=true;
+tr.after(chips);chips.after(vbox);if($('lvolw'))vbox.appendChild($('lvolw'));
+const tabs=el('div','u4tabs');tabs.setAttribute('role','tablist');tabs.innerHTML='<button data-t="segs" role="tab"></button><button data-t="marks" role="tab"></button><button data-t="run" role="tab">ריצה והערות</button>';
+tabs.querySelectorAll('button').forEach(b=>b.dataset.ic='1');
+vbox.after(tabs);
+const secs=[...pin.querySelectorAll('.psec')],byH=t=>secs.find(s=>{const h=s.querySelector('h4');return h&&h.textContent===t});
+const sSeg=byH('קטעים וחזרות'),sPlay=byH('השמעה'),sRun=byH('תיעוד ריצה'),sNote=byH('הערות');
+if(sPlay){sPlay.classList.add('u4play');const g=$('gt')&&$('gt').closest('.ctrl');if(g&&sRun)sRun.appendChild(g)}
+const mbox=el('section','u4marks');tabs.after(mbox);
+let ptab='segs';try{ptab=localStorage.getItem('u4tab')||'segs'}catch(e){}
+function tabsUpd(){const it=cur();const ns=it&&it.segs?it.segs.length:0,nm=it&&it.marks?it.marks.length:0;
+  tabs.children[0].textContent='קטעים'+(ns?' · '+ns:'');tabs.children[1].textContent='סימניות'+(nm?' · '+nm:'');
+  tabs.querySelectorAll('button').forEach(b=>{const a=b.dataset.t===ptab;b.classList.toggle('on',a);b.setAttribute('aria-selected',a)});
+  [sSeg,mbox].forEach(s=>s&&s.classList.remove('u4on'));[sRun,sNote].forEach(s=>s&&s.classList.remove('u4on'));
+  if(ptab==='segs'&&sSeg)sSeg.classList.add('u4on');if(ptab==='marks')mbox.classList.add('u4on');if(ptab==='run'){sRun&&sRun.classList.add('u4on');sNote&&sNote.classList.add('u4on')}}
+tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;ptab=b.dataset.t;try{localStorage.setItem('u4tab',ptab)}catch(x){}tabsUpd()};
+function marksList(){const it=cur();mbox.innerHTML='';if(!it)return;const L=it.marks||[];
+  if(!L.length){const p=el('p','u4hint');p.textContent='סימנייה שומרת נקודה בשיר (למשל "כניסה לפירמידה"). לחיצה עליה קופצת לשם.';mbox.appendChild(p)}
+  L.forEach((mk,i)=>{const r=el('div','u4mr');const m=el('button','u4mm');m.innerHTML='<b></b><small></small>';m.children[0].textContent=mk.name;m.children[1].textContent=fmt(mk.t);m.onclick=()=>aSeek(mk.t);
+    const p=el('button','',I.play);p.setAttribute('aria-label','קפיצה לסימנייה');p.onclick=()=>{aSeek(mk.t);if(aP())startPlay()};
+    const o=el('button','',I.more);o.setAttribute('aria-label','פעולות לסימנייה');
+    o.onclick=async()=>{const k=await pick('סימנייה "'+mk.name+'"',[{t:'שינוי שם',ic:'pencil'},{t:'מחיקת הסימנייה',ic:'trash',danger:true},{t:'ביטול',ghost:true}]);
+      if(k===0){const n=await ask('שם הסימנייה',mk.name);if(n===null)return;mk.name=n.trim()||mk.name;put(it);ui()}
+      if(k===1){const c=await pick('למחוק את הסימנייה "'+mk.name+'"?',[{t:'מחיקה',ic:'trash',danger:true},{t:'ביטול',ghost:true}]);if(c===0){it.marks.splice(i,1);put(it);ui()}}};
+    r.append(m,p,o);mbox.appendChild(r)});
+  const a=el('button','u4add');a.id='u4madd';a.onclick=addMark;mbox.appendChild(a);markAddTxt()}
+function markAddTxt(){const a=$('u4madd');if(!a)return;const t='סימנייה חדשה ב-'+fmt(aT()||0);if(a.textContent!==t){a.textContent=t;a.dataset.ic=t}}
+function addMark(){const it=cur();if(!it)return;const t=aT();(it.marks=it.marks||[]).push({t,name:'סימנייה '+(it.marks.length+1)});it.marks.sort((a,b)=>a.t-b.t);put(it);ui();try{showOk('נוספה סימנייה ב-'+fmt(t))}catch(e){}}
+const spdL=v=>(+v===1?'מהירות':v+'x'),cdL=v=>(['ספירה','3-2-1','5-6-7-8'][+v]||'ספירה');
+function chipsUpd(){const g=c=>chips.querySelector('[data-c="'+c+'"]');
+  g('spd').lastChild.textContent=spdL($('spd').value);g('spd').classList.toggle('on',+$('spd').value!==1);
+  g('cd').lastChild.textContent=cdL($('cd').value);g('cd').classList.toggle('on',+$('cd').value>0);
+  const ab=loopA!=null&&loopB!=null;g('loop').lastChild.textContent=loopOn&&ab?'לופ פועל':'לופ';g('loop').classList.toggle('on',!!(loopOn&&ab));
+  const lv=$('lvol');g('vol').lastChild.textContent=(lv?lv.value:100)+'%';g('vol').classList.toggle('on',!vbox.hidden||(lv&&+lv.value!==100));g('vol').hidden=!lv||($('lvolw')&&$('lvolw').hidden)}
+chips.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;
+  if(c==='spd'){const L=[...$('spd').options].map(o=>o.value);const k=await pick('מהירות',L.map(v=>({t:v+'x'+(v===$('spd').value?'  ✓':''),sub:+v===1?'רגיל':+v<1?'איטי יותר, לתרגול':'מהיר יותר'})).concat([{t:'ביטול',ghost:true}]));if(k>=0&&k<L.length){$('spd').value=L[k];$('spd').dispatchEvent(new Event('change',{bubbles:true}))}chipsUpd()}
+  if(c==='cd'){const L=[...$('cd').options];const k=await pick('ספירה לפני שהשיר מתחיל',L.map(o=>({t:(o.value==='0'?'ללא ספירה':o.textContent)+(o.value===$('cd').value?'  ✓':'')})).concat([{t:'ביטול',ghost:true}]));if(k>=0&&k<L.length){$('cd').value=L[k].value;$('cd').dispatchEvent(new Event('change',{bubbles:true}))}chipsUpd()}
+  if(c==='loop'){if(loopA!=null&&loopB!=null){loopOn=!loopOn;if(loopOn&&(aT()<loopA||aT()>loopB))aSeek(loopA);ui()}else{ptab='segs';tabsUpd();try{showOk('מסמנים התחלה וסוף של קטע, ואז לופ')}catch(x){}}}
+  if(c==='mark')addMark();
+  if(c==='vol'){vbox.hidden=!vbox.hidden;chipsUpd()}
+  if(c==='big')$('fs').click()};
+['spd','cd'].forEach(id=>$(id)&&$(id).addEventListener('change',chipsUpd));$('lvol')&&$('lvol').addEventListener('input',chipsUpd);
+
+/* קצוות הקטע (A ו-B) לגרירה על פס ההתקדמות */
+const sk=$('sk'),hw=el('div');hw.style.cssText='position:absolute;inset:0;pointer-events:none';sk.appendChild(hw);
+function handles(){hw.innerHTML='';if(!on||loopA==null||loopB==null)return;const d=aD();if(!isFinite(d)||d<=0)return;
+  ['A','B'].forEach(k=>{const h=el('span','u4hnd');h.dataset.h=k;h.setAttribute('aria-label',k==='A'?'גרירת תחילת הקטע':'גרירת סוף הקטע');posH(h);hw.appendChild(h)})}
+function posH(h){const d=aD(),v=h.dataset.h==='A'?loopA:loopB;h.style.left='calc(14px + (100% - 28px) * '+Math.min(1,Math.max(0,v/d))+')'}
+let hd=null;
+hw.addEventListener('pointerdown',e=>{const h=e.target.closest('.u4hnd');if(!h)return;e.preventDefault();e.stopPropagation();hd=h;try{h.setPointerCapture(e.pointerId)}catch(x){}});
+hw.addEventListener('pointermove',e=>{if(!hd)return;const r=sk.getBoundingClientRect(),d=aD();const t=Math.max(0,Math.min(1,(e.clientX-r.left-14)/(r.width-28)))*d;
+  if(hd.dataset.h==='A')loopA=Math.max(0,Math.min(t,loopB-.5));else loopB=Math.min(d,Math.max(t,loopA+.5));hw.querySelectorAll('.u4hnd').forEach(posH);try{drawMarks()}catch(x){}});
+const hEnd=()=>{if(!hd)return;hd=null;ui()};hw.addEventListener('pointerup',hEnd);hw.addEventListener('pointercancel',hEnd);
+
+{const o=ui;ui=function(){const r=o.apply(this,arguments);if(on){try{marksList();tabsUpd();chipsUpd();handles()}catch(e){}}return r}}
+
+/* ---------- תור: כרטיס "עכשיו", הגדרות, רווחים ---------- */
+window.u4gap=null;
+{const o=runGap;runGap=function(sec,nx,qe){const r=o.apply(this,arguments);window.u4gap={end:Date.now()+sec*1000,sec,nx,qe};return r}}
+{const o=stopGap;stopGap=function(){window.u4gap=null;return o.apply(this,arguments)}}
+function heroTarget(){const l=qList();if(!l.length)return null;let t=curQ&&l.find(x=>x.e===curQ);if(!t)t=l.find(x=>!doneQ.has(x.e))||l[0];return {t,l}}
+let heroSig='';
+function hero(box){const H=heroTarget();if(!H){box.hidden=true;return}box.hidden=false;const {t,l}=H,k=l.indexOf(t),nx=l[k+1],me=curQ===t.e&&curId===t.it.id,G=window.u4gap;
+  const sig=[t.e,me,me&&!aP(),!!G,nx&&nx.e,qAuto,G&&G.qe].join('|');if(sig===heroSig&&box.firstChild)return;heroSig=sig;
+  box.className='u4hero'+(G?' gap':'');box.style.setProperty('--c','hsl('+hueOfName(t.it.name)+' 62% 46%)');
+  if(G){const n=items.find(i=>i.id===qid(G.qe))||G.nx;
+    box.innerHTML='<div class="u4h1"><span>רווח בין תרגילים</span><span></span></div><div class="u4h2"><span class="u4cnt"><b class="u4left"></b><small>שנ׳</small></span><span class="u4t"><small>התרגיל הבא</small><b></b></span><button class="u4go" aria-label="להתחיל עכשיו">'+I.play+'</button></div><div class="u4bar"><i class="u4gp"></i></div><div class="u4h3">אפשר להתחיל מיד בכפתור, או לחכות לסוף הרווח</div>';
+    box.querySelector('.u4t b').textContent=n?n.name:'';box.querySelector('.u4go').onclick=()=>{if(window.gapGo)window.gapGo()}}
+  else{box.innerHTML='<div class="u4h1"><span></span><span></span></div><div class="u4h2"><span class="u4art"></span><span class="u4t"><b></b><small></small></span><button class="u4go"></button></div><div class="u4bar"><i class="u4hp"></i></div><div class="u4h3"></div>';
+    box.querySelector('.u4h1 span').textContent=me?(aP()?'בהשהיה':'מתנגן עכשיו'):'מוכן להתחלה';
+    const a=box.querySelector('.u4art');a.style.background=artBg(t.it.name);a.innerHTML=I.music;
+    box.querySelector('.u4t b').textContent=t.it.name;box.querySelector('.u4t small').textContent=[t.it.sub?t.it.sub.split(' / ').pop():t.it.cat,t.it.dur?fmt(t.it.dur):''].filter(Boolean).join(' · ');
+    const go=box.querySelector('.u4go');go.innerHTML=me&&!aP()?I.pause:I.play;go.setAttribute('aria-label',me&&!aP()?'עצירה':'הפעלה');
+    go.onclick=()=>{if(me){$('pp').click()}else{const s=document.querySelector('.qbar .btn:not(.ghost)');if(s)s.click()}};
+    const h3=box.querySelector('.u4h3');if(nx){const g=effGap(qgap[t.e]!=null?qgap[t.e]:null);h3.innerHTML='אחריו: '+(qAuto?(g?'רווח של '+g+' שנ׳, ואז ':''):'עצירה, ואז ')+'<b></b>';h3.querySelector('b').textContent=nx.it.name}else h3.textContent='זה התרגיל האחרון בתור'}
+  box.querySelector('.u4h1 span:last-child').textContent=(k+1)+' מתוך '+l.length;box.querySelectorAll('button').forEach(b=>b.dataset.ic='1')}
+{const o=plHead;plHead=function(){const h=o.apply(this,arguments);if(!on)return h;
+  const w=el('div','u4qw');const hb=el('div','u4hero');hb.id='u4hero';heroSig='';hero(hb);
+  h.classList.add('u4q');const cl=h.querySelector('.btn.ghost');const gb=h.querySelector('.qdg');
+  if(gb){const gt=()=>{const m=/(\d+)/.exec(gb.textContent);gb.innerHTML='<span>רווח בין תרגילים</span><small></small>';gb.lastChild.textContent=(m?m[1]:gapDef)+' שנ׳ · אפשר לשנות לכל תרגיל';gb.dataset.ic='1'};gt();
+    new MutationObserver(()=>{if(!gb.querySelector('small'))gt()}).observe(gb,{childList:true,characterData:true,subtree:true})}
+  const qh=el('div','u4qh');qh.innerHTML='<b>הסדר בתור</b>';if(cl){cl.className='';cl.textContent='נקה הכול';cl.dataset.ic='1';qh.appendChild(cl)}
+  w.append(hb,h,qh);return w}}
+{const o=pickBtn;pickBtn=function(){if(!on)return o();const b=el('button','u4addq',I.plus+'<span>הוספת תרגילים</span>');b.onclick=openPicker;return b}}
+{const o=qGapRow;qGapRow=function(e,it,done){const w=o.apply(this,arguments);if(!on)return w;w.dataset.e=e;const lb=el('div','u4live-b');w.appendChild(lb);
+  const pill=w.querySelector('.qgp'),ou=w._upd;w._upd=()=>{ou&&ou();if(!qAuto){pill.textContent='עוצר כאן · ממתין ללחיצה';w.classList.add('u4stop');w.classList.remove('zero')}else w.classList.remove('u4stop')};w._upd();
+  pill.addEventListener('click',ev=>{if(!qAuto){ev.stopImmediatePropagation();const t=document.querySelector('.qbar .qauto');if(t)t.click()}},true);return w}}
+function liveGap(){const G=window.u4gap;const rows=document.querySelectorAll('#list .qgap');let prev=null;
+  if(G&&G.qe){const i=plist.indexOf(G.qe);prev=i>0?plist[i-1]:null}
+  rows.forEach(w=>{const live=!!(G&&w.dataset.e===prev);w.classList.toggle('u4live',live);const b=w.querySelector('.u4live-b');if(!b)return;
+    if(!live){if(b.firstChild)b.innerHTML='';return}
+    const left=Math.max(0,Math.ceil((G.end-Date.now())/1000));
+    if(!b.firstChild){b.innerHTML='<span>הבא מתחיל בעוד <b></b> שנ׳</span><button>התחל עכשיו</button><i></i>';b.querySelector('button').dataset.ic='1';b.querySelector('button').onclick=()=>{if(window.gapGo)window.gapGo()}}
+    b.querySelector('b').textContent=left;b.querySelector('i').style.width=(100-left/Math.max(1,G.sec)*100)+'%'})}
+
+/* ---------- הוספה לתור: רשימה אחת ---------- */
+{const o=openPicker;openPicker=function(){if(!on)return o.apply(this,arguments);
+  const ov=el('div','u4pk');let sq='',sel=null;try{sel=localStorage.getItem('pkcat')}catch(e){}
+  if(!sel||!cats.includes(sel)||hiddenC.has(sel)||sel===INBOX)sel=(curCat&&cats.includes(curCat)&&!hiddenC.has(curCat)&&curCat!==INBOX)?curCat:(vcats().filter(c=>c!==INBOX)[0]||cats[0]);
+  const open=new Set(),cnt={};let total=0,flash=null,ft=0;const ci=cur();if(ci&&ci.sub)open.add(ci.cat+'||'+ci.sub);
+  ov.innerHTML='<div class="scr"></div><div class="bd" role="dialog" aria-label="הוספה לתור"><div class="grab"></div><div class="hd"><div><b>הוספה לתור</b><small></small></div><button>סיום</button></div>'+
+    '<label class="sr">'+I.search+'<input type="search" placeholder="חיפוש לפי שם" autocomplete="off" aria-label="חיפוש"></label><div class="cc"></div><div class="pc"></div></div>';
+  document.body.appendChild(ov);const C=ov.querySelector('.pc'),bd=ov.querySelector('.bd');
+  const close=()=>{bd.style.transition='transform .22s';bd.style.transform='translateY(100%)';ov.querySelector('.scr').style.opacity='0';setTimeout(()=>{ov.remove();render();if(total)try{showOk(total===1?'תרגיל אחד נוסף לתור':total+' תרגילים נוספו לתור')}catch(e){}},220)};
+  const row=(it,loc)=>{const n=cnt[it.id]||0;return '<div class="row"><span class="art" style="background:'+artBg(it.name)+'">'+I.music+'</span><span class="mt"><b>'+esc(it.name)+'</b><small>'+[it.dur?fmt(it.dur):'',loc?(it.sub?it.sub.split(' / ').pop():it.cat):''].filter(Boolean).map(esc).join(' · ')+(n?' · <span class="ok">✓ נוסף'+(n>1?' '+n+' פעמים':'')+'</span>':'')+'</small></span><button class="add'+(flash===it.id?' fl':'')+'" data-add="'+esc(it.id)+'" aria-label="הוספה לתור">'+(flash===it.id?I.check:I.plus)+'</button></div>'};
+  const draw=()=>{const y=C.scrollTop;ov.querySelector('.hd small').textContent=qList().length+' בתור'+(total?' · נוספו עכשיו '+total:'');
+    const cc=ov.querySelector('.cc');cc.style.display=sq?'none':'';cc.innerHTML='';vcats().filter(c=>c!==INBOX).forEach(c=>{const b=chip(c,c===sel,()=>{sel=c;try{localStorage.setItem('pkcat',c)}catch(x){}draw();C.scrollTop=0});cc.appendChild(b)});
+    let h='';
+    if(sq){const q=sq.toLowerCase();const L=items.filter(i=>i.cat!==INBOX&&((i.name||'')+' '+(i.sub||'')).toLowerCase().includes(q));h=L.length?L.map(i=>row(i,1)).join(''):'<div class="emp">לא נמצאה מוזיקה בשם הזה</div>'}
+    else{const walk=p=>{kids(sel,p).forEach(k=>{const q=p?p+' / '+k:k,key=sel+'||'+q,L=items.filter(i=>i.cat===sel&&(i.sub||'')===q),n=items.filter(i=>i.cat===sel&&((i.sub||'')===q||(i.sub||'').startsWith(q+' / '))).length;
+        if(!n)return;const op=open.has(key);
+        h+='<button class="grp'+(op?' on':'')+'" data-g="'+esc(key)+'" aria-expanded="'+op+'"><span class="fic" style="--fh:'+hueOfName(k)+'">'+I.folder+'</span><b>'+esc(p?p.split(' / ').pop()+' › '+k:k)+'</b><small>'+n+'</small><span class="chv">'+I.chev+'</span></button>';
+        if(op){if(L.length)h+='<div class="in">'+L.map(i=>row(i)).join('')+'</div>';walk(q)}})};
+      walk('');items.filter(i=>i.cat===sel&&!i.sub).forEach(i=>h+=row(i));if(!h)h='<div class="emp">אין כאן מוזיקות</div>'}
+    C.innerHTML=h;C.scrollTop=y;ov.querySelectorAll('button').forEach(b=>b.dataset.ic='1')};
+  ov.querySelector('.hd button').onclick=close;ov.querySelector('.scr').onclick=close;
+  ov.querySelector('.sr input').oninput=e=>{sq=e.target.value.trim();draw();C.scrollTop=0};
+  C.onclick=e=>{const g=e.target.closest('[data-g]');if(g){const k=g.dataset.g;open.has(k)?open.delete(k):open.add(k);draw();return}
+    const a=e.target.closest('[data-add]');if(a){const id=a.dataset.add,it=items.find(i=>i.id===id);if(!it)return;const en=id+'~'+Math.random().toString(36).slice(2,7);plist.push(en);newQ=en;saveLS();cnt[id]=(cnt[id]||0)+1;total++;flash=id;draw();navUpd();clearTimeout(ft);ft=setTimeout(()=>{flash=null;draw()},700)}};
+  {let y0=null;const sd=e=>{if(e.target.closest('button'))return;y0=e.clientY;bd.style.transition='none'};ov.querySelector('.hd').addEventListener('pointerdown',sd);ov.querySelector('.grab').addEventListener('pointerdown',sd);
+    const mv=e=>{if(y0!=null)bd.style.transform='translateY('+Math.max(0,e.clientY-y0)+'px)'};const up=e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;bd.style.transition='transform .2s';if(dy>120){removeEventListener('pointermove',mv);removeEventListener('pointerup',up);close()}else bd.style.transform=''};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up)}
+  draw()}}
+
+/* ---------- טיק: מצב בנגן הממוזער, פס התקדמות, כרטיס התור, רווח חי ---------- */
+setInterval(()=>{if(!on)return;try{
+  const r=$('range');if(r)r.style.setProperty('--rp',(r.value/r.max*100)+'%');
+  const G=window.u4gap,st=$('u4st');if(st){let t;if(G){const n=Math.max(0,Math.ceil((G.end-Date.now())/1000));t='הבא מתחיל בעוד '+n+' שנ׳'}
+    else if(remote)t=(aP()?'בהשהיה':'מתנגן')+' · שליטה מרחוק';else t=(window.wantPlay?'טוען…':aP()?'בהשהיה':'מתנגן');
+    const s=$('spd')&&+$('spd').value;if(!G&&s&&s!==1)t+=' · '+s+'x';if(!G&&loopOn&&loopA!=null&&loopB!=null)t+=' · לופ';if(st.textContent!==t)st.textContent=t}
+  if(view==='queue'){const hb=$('u4hero');if(hb){hero(hb);const G2=window.u4gap;if(G2){const left=Math.max(0,Math.ceil((G2.end-Date.now())/1000));const b=hb.querySelector('.u4left');if(b)b.textContent=left;const gp=hb.querySelector('.u4gp');if(gp)gp.style.width=(100-left/Math.max(1,G2.sec)*100)+'%'}
+      else{const H=heroTarget(),hp=hb.querySelector('.u4hp');if(H&&hp){const me=curQ===H.t.e&&curId===H.t.it.id,d=aD();hp.style.width=me&&d>0?Math.min(100,aT()/d*100)+'%':'0%'}}}
+    liveGap()}
+  if(!$('player').classList.contains('min'))markAddTxt();
+  navUpd()}catch(e){}},250);
+$('range')&&$('range').addEventListener('input',()=>{const r=$('range');r.style.setProperty('--rp',(r.value/r.max*100)+'%')});
+
+if(on){try{tabsR();ui();updGaps();render()}catch(e){}}
 })();
 </script>
 <script>

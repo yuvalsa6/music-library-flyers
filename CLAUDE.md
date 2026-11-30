@@ -11,6 +11,12 @@ instructions for GitHub/Firebase screens, and show previews before shipping visu
 - `index.html`: the whole app (HTML/CSS/JS, ~2000 lines, many layered style blocks).
   Later layers override earlier ones; the last `<style id="ui2">` block and the `ui2` script
   near the end are the current design layer (app bar, settings sheet, player sections, icons).
+  (v221) Newest layer: `<style id="ui4">` + the ui4 script before the last script (design from the owner's
+  clickable prototype): bottom nav (#bnav), library search (#u4s, wraps render), mini player status/swipe-up,
+  player quick chips + tabs (segs / marks / run+notes) + draggable A/B ends, queue hero card + live gap row,
+  new add-to-queue sheet (wraps openPicker). Active when body.ui4; settings toggle "העיצוב החדש" (localStorage
+  ui4=0) brings back the previous design. It wraps existing functions (render, ui, tabsR, plHead, qGapRow,
+  runGap, stopGap, pickBtn, openPicker, flyToQueue) and never changes data or sync.
 - `cloud.js`: Firebase adapter exposing the old artifact API `window.claude.use('db'|'assets')`.
   Data lives under `libs/<ACCESS CODE>/<collection>/<doc>`; the code is entered once per device
   (or via `#code=XXXX-XXXX-XXXX` link) and kept in localStorage. Also `fastSet` (parallel REST
