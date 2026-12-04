@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>חיבור לספוטיפיי</title>
+<style>
+:root{--bg:#f6f5f2;--ink:#17171a;--muted:#5c5c66;--card:#fff;--line:#e4e2dc;--acc:#e11d48}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d10;--ink:#f2f2f5;--muted:#a5a5b0;--card:#1a1a1f;--line:#2c2c33;--acc:#fb7185}}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:420px;margin:0 auto;padding:max(40px,env(safe-area-inset-top)) 16px 40px;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 20px}
+.ic{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#1db954;display:grid;place-items:center}
+.ic svg{width:36px;height:36px}
+h1{font-size:21px;margin:0 0 8px}
+p{margin:0 0 18px;color:var(--muted)}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}
+</style>
+<script src="config.js"></script>
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<main><div class="card">
+  <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 9.5c4-1.3 8.5-1 12 1"/><path d="M7 13c3.2-1 6.6-.7 9.5.9"/><path d="M8 16.3c2.4-.7 4.8-.5 7 .7"/></svg></div>
+  <h1 id="t">מתחבר לספוטיפיי…</h1>
+  <p id="m"></p>
+  <a class="btn" id="back" href="./">חזרה לאפליקציה</a>
+</div></main>
+<script>
+/* דף החזרה מספוטיפיי (redirect URI).
+   כשהאישור חוזר לאותו מקום שבו האפליקציה פתוחה (אותו אחסון): שומרים את הקוד וחוזרים לאפליקציה, והיא משלימה את החיבור.
+   באייפון, כשהאפליקציה מותקנת במסך הבית, ההתחברות נפתחת בחלון נפרד עם אחסון אחר: אז הקוד עובר לאפליקציה דרך הענן,
+   מוצפן במפתח חד-פעמי שרק האפליקציה מחזיקה (הוא הגיע לכאן בתוך state). הקוד לבדו לא מספיק כדי להתחבר בלי האפליקציה. */
+(async () => {
+  const T = document.getElementById('t'), M = document.getElementById('m');
+  const q = new URLSearchParams(location.search), code = q.get('code'), err = q.get('error'), st = q.get('state') || '';
+  const [hid, key] = st.split('.');
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  if (err || !code || !hid || !key) {
+    T.textContent = 'החיבור לספוטיפיי לא הושלם';
+    M.textContent = err === 'access_denied' ? 'לא אישרת את החיבור. אפשר לנסות שוב מהאפליקציה.' : 'אפשר לנסות שוב מהאפליקציה.';
+    return;
+  }
+  let P = null;
+  try { P = JSON.parse(localStorage.getItem('spPend') || 'null'); } catch (e) {}
+  if (P && P.hid === hid) {
+    try { localStorage.setItem('spCode', JSON.stringify({ hid, code })); } catch (e) {}
+    location.replace('./');
+    return;
+  }
+  try {
+    const cfg = window.FIREBASE_CONFIG;
+    if (!cfg || !window.firebase) throw new Error('אין חיבור לענן');
+    if (!firebase.apps.length) firebase.initializeApp(cfg);
+    const emu = window.FIREBASE_EMULATOR;
+    if (emu) { firebase.auth().useEmulator('http://' + emu.host + ':9099'); firebase.firestore().useEmulator(emu.host, 8080); }
+    if (!firebase.auth().currentUser) await firebase.auth().signInAnonymously();
+    const pad = (s) => s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (s.length % 4)) % 4);
+    const kb = Uint8Array.from(atob(pad(key)), (c) => c.charCodeAt(0));
+    const k = await crypto.subtle.importKey('raw', kb, 'AES-GCM', false, ['encrypt']);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(code)));
+    const b = (a) => btoa(String.fromCharCode(...a));
+    await firebase.firestore().doc('libs/SPOTIFY-HANDOFF/h/' + hid).set({ iv: b(iv), c: b(c), t: Date.now() });
+    T.textContent = 'החיבור לספוטיפיי הצליח';
+    M.textContent = 'אפשר לסגור את החלון הזה ולחזור לאפליקציה. החיבור יושלם שם לבד.';
+  } catch (e) {
+    T.textContent = 'החיבור לא הושלם';
+    M.textContent = 'נסה שוב מהאפליקציה. (' + ((e && e.message) || e) + ')';
+  }
+})();
+</script>
+</body>
+</html>
