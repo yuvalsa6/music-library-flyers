@@ -38,3 +38,7 @@ window.AUDIO_MIGRATE = false;
 
 /* נפח השרת בג׳יגה (Backblaze נותן 10GB בחינם; משאירים מרווח) */
 window.AUDIO_CAP_GB = 9.5;
+
+/* ספוטיפיי (מוזיקת רקע): ה-Client ID של האפליקציה שיצרנו ב-developer.spotify.com. הוא ציבורי (לא סוד).
+   ריק = הכרטיס "מוזיקת רקע" לא מופיע. */
+window.SPOTIFY_CLIENT_ID = "";
