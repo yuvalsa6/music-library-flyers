@@ -47,6 +47,12 @@ instructions for GitHub/Firebase screens, and show previews before shipping visu
 - `.claude/skills/`: `frontend-design` and `ui-ux-pro-max` (search tool:
   `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<query>" --domain <d>`).
 
+- Sound health (v268): a 1 s watchdog unmutes a stuck `au.muted`, restores a 0 gain on the volume route, reloads a "stalled"
+  song (playing but time not moving) at the same point, and replaces a leftover silent placeholder (`silentUrl`, used while
+  following a remote song whose file is missing) with the real file (`realSrcFix`, also on leaving remote and in startPlay).
+  Playing while controlling a device that has not answered for >10 s plays locally instead (`rcDead`). Incidents are kept in
+  localStorage `ahLog` and in Firestore `diag/a_<FP>` (read them read-only when the owner reports silence).
+
 ## Live setup
 - App: https://yuvalsa6.github.io/music-library-flyers/ (repo is public).
 - Firebase project `music-library-flyers` (Spark/free plan, anonymous auth, Firestore).
