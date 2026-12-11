@@ -53,6 +53,11 @@ instructions for GitHub/Firebase screens, and show previews before shipping visu
   Playing while controlling a device that has not answered for >10 s plays locally instead (`rcDead`). Incidents are kept in
   localStorage `ahLog` and in Firestore `diag/a_<FP>` (read them read-only when the owner reports silence).
 
+- Tests (2026-12-11): `tests/` in the repo (emulator config, `seed.mjs` synthetic demo library, `lib.js` helpers, `scenarios/*.js`,
+  `run.sh`). CI `.github/workflows/tests.yml` runs them on every PR: check its result before self-merging. Add a scenario with
+  every change. (Older ad-hoc suites lived in the session scratchpad and were lost with a container change.)
+- Audit & plan artifact: https://claude.ai/artifact/QuuqkLrajRTJKVSBR9BVEc (owner's choices in its db collection `decisions`).
+
 ## Live setup
 - App: https://yuvalsa6.github.io/music-library-flyers/ (repo is public).
 - Firebase project `music-library-flyers` (Spark/free plan, anonymous auth, Firestore).
