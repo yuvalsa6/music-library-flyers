@@ -24,4 +24,4 @@ jobs:
           npm i --no-save playwright@1.63.0
           npx playwright install --with-deps chromium
       - name: Run scenarios (Firebase emulator, synthetic demo library)
-        run: tests/run.sh smoke.js queue.js remote.js remote2.js wifi.js quota.js delete.js
+        run: tests/run.sh smoke.js queue.js remote.js remote2.js wifi.js quota.js delete.js olddesign.js
