@@ -18,5 +18,8 @@ const T=require('../lib');
   T.check('search finds songs',await A.evaluate(()=>document.querySelectorAll('#list .item').length>0));
   await act('multi-select',()=>{selStart(items[2].id)});await act('end select',()=>selEnd());
   T.check('no sideways scroll (portrait)',await A.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  T.check('beep encoder loads',await A.evaluate(async()=>{await loadLame();return typeof lamejs!=='undefined'&&!!lamejs.Mp3Encoder}));
+  await A.evaluate(()=>ahLog('smoke-test'));await T.wait(A,1500);
+  T.check('problem log saved under this phone id',await A.evaluate(async()=>{const u=firebase.auth().currentUser.uid;const d=await D.doc('diag/a_'+u).get();return d.exists&&JSON.stringify(d.data().log).includes('smoke-test')}));
   const D=await T.phone('כהה',{colorScheme:'dark'});T.check('dark mode loads',await D.evaluate(()=>items.length>=24));
   await T.finish([A,D])})().catch(e=>{console.error(e);process.exit(1)});
