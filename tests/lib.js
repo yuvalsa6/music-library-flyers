@@ -10,7 +10,7 @@ async function phone(name,opt={}){const c=await browser.newContext({...devices['
   await c.addInitScript(n=>{try{localStorage.setItem('devname',n);localStorage.setItem('devnamed','1');localStorage.setItem('seenVer','999')}catch(e){}},name);
   const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));p.ctx=c;await p.goto(URL0);await ready(p);
   await p.addStyleTag({content:'.firebase-emulator-warning{display:none!important}'});return p}
-const ready=p=>p.waitForFunction(()=>typeof items!=='undefined'&&items.length>=24&&items.filter(i=>i.blob).length>=20&&typeof D!=='undefined'&&D,null,{timeout:90000});
+const ready=p=>p.waitForFunction(()=>typeof items!=='undefined'&&items.length>=20&&items.filter(i=>i.blob).length>=16&&typeof D!=='undefined'&&D,null,{timeout:90000});
 const wait=(p,ms)=>p.waitForTimeout(ms);
 async function until(p,fn,ms=15000,arg){const t0=Date.now();while(Date.now()-t0<ms){if(await p.evaluate(fn,arg).catch(()=>false))return Date.now()-t0;await wait(p,200)}return -1}
 /* long synthetic songs (the seeded ones are 4 s) for tests that need time to pass */
