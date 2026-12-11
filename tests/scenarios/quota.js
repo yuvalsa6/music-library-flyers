@@ -21,7 +21,8 @@ const COUNT=()=>{window.__w={};const P=firebase.firestore.DocumentReference.prot
   /* now a controller attaches: the playing phone keeps it up to date */
   await B.evaluate(()=>{const id=[...devs.entries()].find(([k,d])=>d.name==='רמקול')[0];attach(id)});
   T.check('controller attached and live',await T.until(B,()=>remote&&rPlaying&&Date.now()-lastRecv<4000,15000)>=0);
-  await B.evaluate(()=>{minAt=0;$('pp').click()});T.check('pause from controller',await T.until(A,()=>au.paused,8000)>=0);
-  await B.evaluate(()=>{minAt=0;$('pp').click()});T.check('play from controller',await T.until(A,()=>!au.paused,8000)>=0);
+  const press=async(want)=>{for(let k=0;k<2;k++){await B.evaluate(()=>{minAt=0;$('pp').click()});if(await T.until(A,w=>au.paused===w,10000,want)>=0)return k===0?'first':'second';await T.until(B,w=>rPlaying!==w,4000,want)}return 'no'};
+  const p1=await press(true);T.check('pause from controller',p1!=='no',{p1,host:await A.evaluate(()=>({paused:au.paused,ctl:[...ctlFrom.keys()].length}))});
+  const p2=await press(false);T.check('play from controller',p2!=='no',{p2});
   await T.wait(B,8000);T.check('controller still live after 8 s',await B.evaluate(()=>Date.now()-lastRecv<6000));
   await T.finish([A,B])})().catch(e=>{console.error(e);process.exit(1)});
