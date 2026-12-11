@@ -58,6 +58,14 @@ instructions for GitHub/Firebase screens, and show previews before shipping visu
   every change. (Older ad-hoc suites lived in the session scratchpad and were lost with a container change.)
 - Audit & plan artifact: https://claude.ai/artifact/QuuqkLrajRTJKVSBR9BVEc (owner's choices in its db collection `decisions`).
 
+- Audit follow-ups shipped (v269-v274): SW opens from cache after 2.5 s on weak Wi-Fi (single version per opening);
+  `ctl/<ME>` written only while a controller is attached (`ctlFrom`), `state/main`/`runs` only on change (1,680 -> 180
+  writes/h); safe delete: `delPend` (8 s undo, finished on next open via `delPend` in localStorage) + local recycle bin
+  (`trashLocal` meta + kept IDB blob, 30 days, restore = new id; settings `#trsec`); dead compression code removed, Drive
+  timers only when HAS_DRIVE, diag keyed by auth uid (`diagId`); old-design notice (v273, removal scheduled);
+  settings "בדיקת צליל" (`#ahsec`) lists auto-fixed no-sound cases (owner can screenshot it: the library code is not available
+  to Claude, so diag can't be read directly).
+
 ## Live setup
 - App: https://yuvalsa6.github.io/music-library-flyers/ (repo is public).
 - Firebase project `music-library-flyers` (Spark/free plan, anonymous auth, Firestore).
