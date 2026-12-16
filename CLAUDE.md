@@ -53,6 +53,9 @@ instructions for GitHub/Firebase screens, and show previews before shipping visu
   Playing while controlling a device that has not answered for >10 s plays locally instead (`rcDead`). Incidents are kept in
   localStorage `ahLog` and in Firestore `diag/a_<FP>` (read them read-only when the owner reports silence).
 
+- Volume (v279): the Web Audio "volume route" (createMediaElementSource + gain, used on iPhone and above 100%) is no longer
+  built: on a remotely controlled iPhone iOS stopped it and only a touch on that screen brought sound back (owner's report).
+  Volume = regular `au.volume` 10%-100%; iPhone always 100% (controller shows a note, `nv` in the state). Route code is dormant.
 - Tests (2026-12-11): `tests/` in the repo (emulator config, `seed.mjs` synthetic demo library, `lib.js` helpers, `scenarios/*.js`,
   `run.sh`). CI `.github/workflows/tests.yml` runs them on every PR: check its result before self-merging. Add a scenario with
   every change. (Older ad-hoc suites lived in the session scratchpad and were lost with a container change.)
