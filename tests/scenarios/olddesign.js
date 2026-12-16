@@ -1,10 +1,10 @@
-/* A phone still on the old design sees the notice and can switch to the new design with one tap; the new design shows no notice. */
+/* The old design is gone (v277): a phone that had chosen it opens in the new design, with no notice and no design switch. */
 const T=require('../lib');
-(async()=>{await T.launch();const N=await T.phone('חדש');T.check('no notice in the new design',await N.evaluate(()=>!document.getElementById('oldui')));
-  const O=await T.phone('ישן');await O.evaluate(()=>localStorage.setItem('ui4','0'));
+(async()=>{await T.launch();const O=await T.phone('ישן');await O.evaluate(()=>localStorage.setItem('ui4','0'));
   await O.reload();await T.ready(O);
-  T.check('old design is on',await O.evaluate(()=>!document.body.classList.contains('ui4')));
-  T.check('notice shown',await O.evaluate(()=>!!document.getElementById('oldui')));
-  await O.click('#oldui button');await T.ready(O);
-  T.check('switched to the new design',await O.evaluate(()=>document.body.classList.contains('ui4')&&!document.getElementById('oldui')));
-  await T.finish([N,O])})().catch(e=>{console.error(e);process.exit(1)});
+  T.check('opens in the new design',await O.evaluate(()=>document.body.classList.contains('ui4')&&!!document.getElementById('bnav')));
+  T.check('no old-design notice',await O.evaluate(()=>!document.getElementById('oldui')));
+  T.check('old choice forgotten',await O.evaluate(()=>localStorage.getItem('ui4')===null));
+  await O.evaluate(()=>$('setbtn').click());await T.wait(O,1200);
+  T.check('no design switch in settings',await O.evaluate(()=>!document.getElementById('u4tg')&&!!document.querySelector('.shov .sheet')));
+  await T.finish([O])})().catch(e=>{console.error(e);process.exit(1)});
