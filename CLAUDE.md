@@ -60,6 +60,9 @@ instructions for GitHub/Firebase screens, and show previews before shipping visu
   steps written in the file (`mpGainFile`, no re-encode, owner's choice: no quality loss; typed values snap to 1.5); other files 1 dB / exact
   via `lvEncode`. Preview via Web Audio buffers (changed/original/reference "אורן וטלי טמפ"). Changes add up (`lvl.db` total,
   `rep` = original, `prev` = replaced version); "חזרה למקור" = `levelUndo`. Mini player seek bar moves only by dragging the line (v281).
+- Batch matching (v285): settings "עוצמת מוזיקות" → `levelBulk`: chosen categories, only songs quieter than the reference, steps
+  of 1.5 dB rounded UP (owner: rather a bit louder), capped at the clipping limit (`lvPlan`); last batch kept in localStorage
+  `lvBatch` for "back to the original" (new songs: `levelUndo`; songs changed before: `lvChange(-db)`).
 - Tests (2026-12-11): `tests/` in the repo (emulator config, `seed.mjs` synthetic demo library, `lib.js` helpers, `scenarios/*.js`,
   `run.sh`). CI `.github/workflows/tests.yml` runs them on every PR: check its result before self-merging. Add a scenario with
   every change. (Older ad-hoc suites lived in the session scratchpad and were lost with a container change.)
