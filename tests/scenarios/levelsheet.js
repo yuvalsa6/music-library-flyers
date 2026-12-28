@@ -1,5 +1,5 @@
 /* v283-284: "עוצמת השיר" sheet (song ⋯ menu): starts at 0, shows how the song compares to "אורן וטלי טמפ", +/- in 1 dB steps or a
-   typed exact number (5.2 re-encodes; multiples of 1.5 change the MP3 in place),
+   typed number; in an MP3 always multiples of 1.5 dB, written in the file without re-encoding (5.2 -> 4.5); a WAV moves 1 dB,
    preview on this phone (changed / original / reference), save into the file, a second change adds up, and
    "back to the original" restores the original MP3 byte for byte (and a re-encoded WAV from the recycle bin). */
 const T=require('../lib');const SHOT=process.env.SHOT;
@@ -19,8 +19,8 @@ const T=require('../lib');const SHOT=process.env.SHOT;
   T.check('sheet opens at 0 dB, save disabled',await A.evaluate(()=>document.querySelector('.lvin').value==='0'&&document.querySelector('.lvsave').disabled));
   T.check('shows how much weaker than the reference',await T.until(A,()=>/חלש מ/.test(document.querySelector('.lvref').textContent)&&!!document.querySelector('.lvsug'),20000)>=0,await A.evaluate(()=>document.querySelector('.lvref').textContent));
   await A.evaluate(()=>{const p=document.querySelector('[data-d="1"]');p.click();p.click()});
-  T.check('+ twice = +2 dB (steps of 1), save enabled',await val()==='+2'&&await A.evaluate(()=>!document.querySelector('.lvsave').disabled),await val());
-  await typeDb('3');T.check('typed 3 = +3 dB, no re-encode note (multiple of 1.5)',await val()==='+3'&&await A.evaluate(()=>document.querySelector('.lvenc').hidden),await val());
+  T.check('MP3: + twice = +3 dB (steps of 1.5), save enabled',await val()==='+3'&&await A.evaluate(()=>!document.querySelector('.lvsave').disabled),await val());
+  await typeDb('3');T.check('typed 3 = +3 dB, no rounding note',await val()==='+3'&&await A.evaluate(()=>document.querySelector('.lvenc').hidden),await val());
   T.check('no horizontal overflow at phone width',await A.evaluate(()=>document.querySelector('.lvc').scrollWidth<=document.querySelector('.lvc').clientWidth+1));
   if(SHOT){await T.wait(A,600);}if(SHOT)await A.screenshot({path:'/tmp/claude-0/s/166784728330/scratchpad/mp/lv-'+SHOT+'.png'});
   const on=()=>A.evaluate(()=>[...document.querySelectorAll('.lvpl button.on')].map(b=>b.dataset.p).join(','));
@@ -49,18 +49,18 @@ const T=require('../lib');const SHOT=process.env.SHOT;
   T.check('back to the original: same bytes as before',await A.evaluate(async()=>{const it=items.find(i=>i.name==='שיר שקט');if(!it||it.lvl)return false;const b=new Uint8Array(await it.blob.arrayBuffer());return b.length===__o.length&&b.every((x,i)=>x===__o[i])}));
   await sheet(ids.x);await typeDb('5,2');
   if(SHOT){await T.wait(A,800);await A.screenshot({path:'/tmp/claude-0/s/166784728330/scratchpad/mp/lv52-'+SHOT+'.png'})}
-  T.check('typed 5,2 = +5.2 dB, with the re-encode note',await val()==='+5.2'&&await A.evaluate(()=>!document.querySelector('.lvenc').hidden),await val());
+  T.check('typed 5,2 -> rounded to +4.5 dB (nearest multiple of 1.5), with a note',await val()==='+4.5'&&await A.evaluate(()=>!document.querySelector('.lvenc').hidden),await val());
   await A.evaluate(()=>document.querySelector('.lvsave').click());
   await T.until(A,x=>items.some(i=>i.lvl&&i.rep===x)&&!document.querySelector('.bpov'),60000,ids.x);
   const x1=await A.evaluate(async x=>{const it=items.find(i=>i.lvl&&i.rep===x);if(!it)return null;const m=await lvMeasure(it.blob),o=await lvMeasure(new Blob([__x]));return {id:it.id,db:it.lvl.db,mp3:it.lvl.mp3,d:+(m.lufs-o.lufs).toFixed(2)}},ids.x);
-  T.check('saved exactly +5.2 dB (re-encoded)',!!x1&&x1.db===5.2&&x1.mp3===false&&Math.abs(x1.d-5.2)<0.4,x1);
+  T.check('saved +4.5 dB inside the MP3 (no re-encode)',!!x1&&x1.db===4.5&&x1.mp3===true&&Math.abs(x1.d-4.5)<0.4,x1);
   await sheet(x1.id);await A.evaluate(()=>document.querySelector('.lvorig').click());
   await T.until(A,()=>items.some(i=>i.name==='שיר מדויק'&&!i.lvl)&&!document.querySelector('.bpov'),30000);
-  T.check('5.2 back to the original: same bytes as before',await A.evaluate(async()=>{const it=items.find(i=>i.name==='שיר מדויק');if(!it||it.lvl)return false;const b=new Uint8Array(await it.blob.arrayBuffer());return b.length===__x.length&&b.every((v,i)=>v===__x[i])}));
+  T.check('back to the original: same bytes as before',await A.evaluate(async()=>{const it=items.find(i=>i.name==='שיר מדויק');if(!it||it.lvl)return false;const b=new Uint8Array(await it.blob.arrayBuffer());return b.length===__x.length&&b.every((v,i)=>v===__x[i])}));
   await sheet(ids.w);await A.evaluate(()=>{const m=document.querySelector('[data-d="-1"]');m.click();m.click();document.querySelector('.lvsave').click()});
   await T.until(A,w=>items.some(i=>i.lvl&&i.rep===w)&&!document.querySelector('.bpov'),60000,ids.w);
   const w1=await A.evaluate(w=>{const it=items.find(i=>i.lvl&&i.rep===w);return it?{id:it.id,db:it.lvl.db,ext:it.ext}:null},ids.w);
-  T.check('WAV lowered −2 dB (saved as MP3)',!!w1&&w1.db===-2&&w1.ext==='mp3',w1);
+  T.check('WAV: − twice = −2 dB (steps of 1, saved as MP3)',!!w1&&w1.db===-2&&w1.ext==='mp3',w1);
   await sheet(w1.id);await A.evaluate(()=>document.querySelector('.lvorig').click());
   T.check('WAV back to the original file from the recycle bin',await T.until(A,()=>items.some(i=>i.name==='שיר חזק'&&!i.lvl&&i.ext==='wav')&&!document.querySelector('.bpov'),30000)>=0);
   await T.finish([A])})().catch(e=>{console.error(e);process.exit(1)});
