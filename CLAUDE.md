@@ -56,6 +56,10 @@ instructions for GitHub/Firebase screens, and show previews before shipping visu
 - Volume (v279): the Web Audio "volume route" (createMediaElementSource + gain, used on iPhone and above 100%) is no longer
   built: on a remotely controlled iPhone iOS stopped it and only a touch on that screen brought sound back (owner's report).
   Volume = regular `au.volume` 10%-100%; iPhone always 100% (controller shows a note, `nv` in the state). Route code is dormant.
+- Song volume (v284): song ⋯ menu "עוצמת השיר" (`levelSheet`/`levelApply`, replaces the old match/undo items): MP3 only in 1.5 dB
+  steps written in the file (`mpGainFile`, no re-encode, owner's choice: no quality loss; typed values snap to 1.5); other files 1 dB / exact
+  via `lvEncode`. Preview via Web Audio buffers (changed/original/reference "אורן וטלי טמפ"). Changes add up (`lvl.db` total,
+  `rep` = original, `prev` = replaced version); "חזרה למקור" = `levelUndo`. Mini player seek bar moves only by dragging the line (v281).
 - Tests (2026-12-11): `tests/` in the repo (emulator config, `seed.mjs` synthetic demo library, `lib.js` helpers, `scenarios/*.js`,
   `run.sh`). CI `.github/workflows/tests.yml` runs them on every PR: check its result before self-merging. Add a scenario with
   every change. (Older ad-hoc suites lived in the session scratchpad and were lost with a container change.)
