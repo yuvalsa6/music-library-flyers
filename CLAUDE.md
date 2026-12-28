@@ -58,7 +58,8 @@ instructions for GitHub/Firebase screens, and show previews before shipping visu
   Volume = regular `au.volume` 10%-100%; iPhone always 100% (controller shows a note, `nv` in the state). Route code is dormant.
 - Song volume (v284): song ⋯ menu "עוצמת השיר" (`levelSheet`/`levelApply`, replaces the old match/undo items): MP3 only in 1.5 dB
   steps written in the file (`mpGainFile`, no re-encode, owner's choice: no quality loss; typed values snap to 1.5); other files 1 dB / exact
-  via `lvEncode`. Preview via Web Audio buffers (changed/original/reference "אורן וטלי טמפ"). Changes add up (`lvl.db` total,
+  via `lvEncode`. Preview (v286) via two plain Audio elements, NOT Web Audio (it stayed silent on iPhone): "changed" = the changed file itself
+  (MP3 `mpGainFile`, else a WAV), prepared ahead so a tap plays inside the gesture; original; reference "אורן וטלי טמפ". Changes add up (`lvl.db` total,
   `rep` = original, `prev` = replaced version); "חזרה למקור" = `levelUndo`. Mini player seek bar moves only by dragging the line (v281).
 - Batch matching (v285): settings "עוצמת מוזיקות" → `levelBulk`: chosen categories, only songs quieter than the reference, steps
   of 1.5 dB rounded UP (owner: rather a bit louder), capped at the clipping limit (`lvPlan`); last batch kept in localStorage
