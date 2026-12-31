@@ -43,4 +43,13 @@ const T=require('../lib');const SHOT=process.env.SHOT;
   T.check('a song with many strong moments: warning ⚠ (not blocked)',await T.until(A,()=>{const w=document.querySelector('.lvc .lvwarn');return !!w&&/נשימות/.test(w.textContent)&&!document.querySelector('.lvsave').disabled},20000)>=0,await A.evaluate(()=>document.querySelector('.lvw,.lvc .lvwarn').textContent));
   if(SHOT){await T.wait(A,600);await A.screenshot({path:'/tmp/claude-0/s/166784728330/scratchpad/mp/pr-warn-'+SHOT+'.png'})}
   await A.evaluate(()=>document.querySelector('.lvx').click());
+  /* v288: music with drums (strong moments everywhere, no steady stretch): the protection works and nothing clips */
+  const dr=await A.evaluate(async()=>{const sr=44100,sec=15;let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647*2-1};
+    const a=new Float32Array(sr*sec);for(let i=0;i<a.length;i++){const t=i/sr,b=t%0.5,b2=(t+0.25)%0.5;let v=0.6*Math.exp(-b*18)*Math.sin(2*Math.PI*(55+90*Math.exp(-b*30))*b)+0.12*Math.exp(-b2*25)*rnd()+0.03*Math.exp(-((t*4)%1)*40)*rnd();
+      v+=0.06*(0.5+0.5*Math.sin(2*Math.PI*0.3*t))*(Math.sin(2*Math.PI*220*t)+Math.sin(2*Math.PI*277*t)+Math.sin(2*Math.PI*330*t));a[i]=v}
+    const e=new lamejs.Mp3Encoder(1,sr,160),I=new Int16Array(a.length);for(let i=0;i<a.length;i++)I[i]=Math.max(-32768,Math.min(32767,a[i]*32767));const p=[];for(let i=0;i<I.length;i+=1152*20){const m=e.encodeBuffer(I.subarray(i,i+1152*20));if(m.length)p.push(new Uint8Array(m))}const f=e.flush();if(f.length)p.push(new Uint8Array(f));
+    const u=new Uint8Array(await new Blob(p).arrayBuffer()),D=await lvDec(u);let pk=0;for(const x of D[0])pk=Math.max(pk,Math.abs(x));const M=Math.floor((20*Math.log10(0.98/pk)+0.05)/1.5);
+    const pt=await lvProtect(u,M+3);let mx=null;if(pt&&pt.ok){const X=await lvDec(pt.out);mx=0;for(const x of X[0])mx=Math.max(mx,Math.abs(x))}
+    return {M,ok:!!(pt&&pt.ok),why:pt&&pt.why,aud:pt&&pt.audible,stats:pt&&pt.stats,mx:mx&&+mx.toFixed(3)}});
+  T.check('drums: protected 4.5 dB above the limit, nothing clips, no warning',dr.ok&&dr.mx<=0.99&&dr.aud===false,dr);
   await T.finish([A])})().catch(e=>{console.error(e);process.exit(1)});

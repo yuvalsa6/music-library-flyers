@@ -65,9 +65,10 @@ instructions for GitHub/Firebase screens, and show previews before shipping visu
   of 1.5 dB rounded UP (owner: rather a bit louder), capped at the clipping limit (`lvPlan`); last batch kept in localStorage
   `lvBatch` for "back to the original" (new songs: `levelUndo`; songs changed before: `lvChange(-db)`).
 - No-clip protection (v287, owner: never break the sound, warn but never block): above the clipping limit an MP3 gets per-granule
-  gain (`mpGainFile(u,steps,red)`, `lvProtect`): calibrate where one granule sounds (steady stretch), lower only the granules over
-  the ceiling (+1 before, slow release after), decode and re-check until nothing clips. `audible` (max >4 steps, >5% of granules,
-  or >20% within 1 s) = warning ⚠ "ייתכנו נשימות" in the sheet and the batch list. Pieces list kept in `lvl.red` ("g:v,...") so undo
+  gain (`mpGainFile(u,steps,red)`, `lvProtect`): calibrate (v288) by LOWERING a run of 8 granules in a test copy and taking the
+  midpoint of the dip's edges (v287 used one granule's dip centroid and had the sign inverted: failed on real music), lower only the
+  granules over the ceiling (+1 before, slow release after), decode and re-check until nothing clips. `audible` (v288: max >4 steps,
+  >25% of granules, or >35% within 1 s); failure reasons `why` -> `LV_WHY` text = warning ⚠ "ייתכנו נשימות" in the sheet and the batch list. Pieces list kept in `lvl.red` ("g:v,...") so undo
   is exact from any phone. Non-MP3 files: only up to the limit (re-encoded anyway).
 - Tests (2026-12-11): `tests/` in the repo (emulator config, `seed.mjs` synthetic demo library, `lib.js` helpers, `scenarios/*.js`,
   `run.sh`). CI `.github/workflows/tests.yml` runs them on every PR: check its result before self-merging. Add a scenario with
