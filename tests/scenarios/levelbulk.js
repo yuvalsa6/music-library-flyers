@@ -1,5 +1,6 @@
 /* v285: batch volume matching (settings → "עוצמת מוזיקות"): chosen categories only; only songs quieter than the reference are
-   raised, in 1.5 dB steps rounded up (a bit louder rather than quieter), never past the clipping limit; louder / equal songs and
+   raised, in 1.5 dB steps rounded up (a bit louder rather than quieter); above the clipping limit the strong moments are protected
+   (v287, with a warning when the protection could be heard) and nothing clips; louder / equal songs and
    other categories stay as they are; "back to the original" undoes the whole batch (MP3 byte for byte, WAV from the bin). */
 const T=require('../lib');const SHOT=process.env.SHOT;
 (async()=>{await T.launch();const A=await T.phone('א',SHOT?{colorScheme:SHOT}:{});
@@ -33,21 +34,24 @@ const T=require('../lib');const SHOT=process.env.SHOT;
   T.check('6 dB quieter -> +6 dB',rows['חלש 6']==='+6 dB'&&rows['חלש WAV']==='+6 dB',rows);
   T.check('louder song stays',/חזקה יותר/.test(rows['חזק']||''),rows);
   T.check('almost equal stays',/כבר בערך/.test(rows['כמעט שווה']||''),rows);
-  T.check('peaky song: cannot raise without clipping',/יישבר/.test(rows['עם שיאים']||''),rows);
-  T.check('button counts 3 songs',await A.evaluate(()=>document.querySelector('.lvgo').textContent==='להשוות 3 מוזיקות'&&!document.querySelector('.lvgo').hidden));
+  T.check('peaky song: raised with protection and a warning',/^\+\d+(\.5)? dB · ⚠ ייתכנו נשימות/.test(rows['עם שיאים']||''),rows);
+  T.check('a warning explains the marked songs',await A.evaluate(()=>/נשימות/.test((document.querySelector('.lvlist .lvwarn')||{}).textContent||'')));
+  T.check('button counts 4 songs (warned one stays chosen)',await A.evaluate(()=>document.querySelector('.lvgo').textContent==='להשוות 4 מוזיקות'&&!document.querySelector('.lvgo').hidden));
   if(SHOT){await T.wait(A,600);await A.screenshot({path:'/tmp/claude-0/s/166784728330/scratchpad/mp/bulk-'+SHOT+'.png'})}
   await A.evaluate(()=>document.querySelector('.lvgo').click());
-  await T.until(A,()=>!document.querySelector('.bpov')&&!!lvBatchGet()&&lvBatchGet().list.length===3,120000);
+  await T.until(A,()=>!document.querySelector('.bpov')&&!!lvBatchGet()&&lvBatchGet().list.length===4,120000);
   const r=await A.evaluate(async o=>{const by=n=>items.find(i=>i.name===n);const R=await lvMeasure(by('אורן וטלי טמפ').blob);const out={};
     for(const n of ['חלש 8.5','חלש 6','חלש WAV']){const it=by(n);const m=await lvMeasure(it.blob);out[n]={db:it.lvl&&it.lvl.db,ext:it.ext,d:+(m.lufs-R.lufs).toFixed(2)}}
-    out.same=['loud','eq','pk','other'].every(k=>{const it=items.find(i=>i.id===o[k]);return !!it&&!it.lvl});return out},ids);
+    out.same=['loud','eq','other'].every(k=>{const it=items.find(i=>i.id===o[k]);return !!it&&!it.lvl});
+    {const it=by('עם שיאים');const X=await lvDec(new Uint8Array(await it.blob.arrayBuffer()));let mx=0;for(const d of X)for(const v of d)mx=Math.max(mx,Math.abs(v));out.pk={db:it.lvl&&it.lvl.db,red:!!(it.lvl&&it.lvl.red),mx:+mx.toFixed(3)}}return out},ids);
   T.check('raised: +9 / +6 / +6',r['חלש 8.5'].db===9&&r['חלש 6'].db===6&&r['חלש WAV'].db===6,r);
   T.check('now at the reference or a bit louder (not quieter)',['חלש 8.5','חלש 6','חלש WAV'].every(n=>r[n].d>-0.35&&r[n].d<1.6),r);
-  T.check('louder, equal, peaky and other-category songs untouched',r.same,r);
+  T.check('louder, equal and other-category songs untouched',r.same,r);
+  T.check('peaky song: raised, protected pieces kept in the song, no clipping',r.pk.db>0&&r.pk.red&&r.pk.mx<=0.99,r.pk);
   await openBulk();
-  T.check('sheet offers back to the original for the last batch (3)',await A.evaluate(()=>{const b=document.querySelector('.lvbu');return !!b&&/\(3 מוזיקות\)/.test(b.textContent)}));
+  T.check('sheet offers back to the original for the last batch (4)',await A.evaluate(()=>{const b=document.querySelector('.lvbu');return !!b&&/\(4 מוזיקות\)/.test(b.textContent)}));
   await A.evaluate(()=>document.querySelector('.lvbu').click());
   await T.until(A,()=>!document.querySelector('.bpov')&&!lvBatchGet(),120000);
   T.check('all back to the original (MP3 same bytes, WAV again WAV)',await A.evaluate(async()=>{const by=n=>items.find(i=>i.name===n);const eq=async(n,k)=>{const it=by(n);if(!it||it.lvl)return false;const b=new Uint8Array(await it.blob.arrayBuffer()),o=__b[k];return b.length===o.length&&b.every((x,i)=>x===o[i])};
-    return (await eq('חלש 8.5','q15'))&&(await eq('חלש 6','q20'))&&by('חלש WAV').ext==='wav'&&!by('חלש WAV').lvl}));
+    return (await eq('חלש 8.5','q15'))&&(await eq('חלש 6','q20'))&&(await eq('עם שיאים','pk'))&&by('חלש WAV').ext==='wav'&&!by('חלש WAV').lvl}));
   await T.finish([A])})().catch(e=>{console.error(e);process.exit(1)});
